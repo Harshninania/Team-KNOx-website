@@ -1,0 +1,261 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, Image as ImageIcon } from 'lucide-react';
+import Container from '../ui/Container';
+import SectionHeading from '../ui/SectionHeading';
+import { GARAGE_VEHICLES } from '../../data/content';
+
+export const TheGarage: React.FC = () => {
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string>(
+    GARAGE_VEHICLES.find((v) => v.id === 'adreno-knight')?.id || GARAGE_VEHICLES[0].id
+  );
+
+  const selectedVehicle = GARAGE_VEHICLES.find((v) => v.id === selectedVehicleId) || GARAGE_VEHICLES[0];
+
+  // Helper function to split number and unit from spec strings (e.g. "151 kg" -> { num: "151", unit: "kg" })
+  const parseValUnit = (str: string) => {
+    if (!str) return { num: 'N/A', unit: '' };
+    const match = str.match(/^([\d.]+)\s*(.*)$/);
+    if (match) {
+      return { num: match[1], unit: match[2] };
+    }
+    return { num: str, unit: '' };
+  };
+
+  return (
+    <section id="garage" className="py-24 bg-[#F8F9FA] border-b border-slate-200/60 relative overflow-hidden">
+      {/* Background Grid Pattern & Subtle Watermark */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[14rem] md:text-[20rem] font-black font-heading text-slate-200/35 select-none pointer-events-none whitespace-nowrap tracking-tighter">
+        THE GARAGE
+      </div>
+
+      <Container className="relative z-10">
+        <SectionHeading
+          title="THE GARAGE"
+        />
+
+        {/* Vehicle Generation Tabs matching screenshot design */}
+        <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
+          {GARAGE_VEHICLES.map((vehicle) => {
+            const isActive = vehicle.id === selectedVehicleId;
+            return (
+              <button
+                key={vehicle.id}
+                onClick={() => setSelectedVehicleId(vehicle.id)}
+                className={`relative px-6 py-3 rounded-full text-xs sm:text-sm font-mono font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
+                  isActive
+                    ? 'bg-[#DC2626] text-white border border-[#DC2626] shadow-md shadow-red-600/20 scale-105'
+                    : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200/90 shadow-xs'
+                }`}
+              >
+                <span className={`h-2 w-2 rounded-full ${isActive ? 'bg-white' : 'bg-red-500'}`} />
+                <span>{vehicle.name} <span className={isActive ? 'text-white/80' : 'text-slate-400'}>({vehicle.year})</span></span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Main Garage Showcase Grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedVehicle.id}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.3 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+          >
+            {/* Left Column (7 cols): Main Vehicle Specs Card */}
+            <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-xl shadow-slate-200/40">
+              {/* Corner Metadata Marks */}
+              <div className="flex justify-between items-center text-xs font-mono mb-4 text-slate-400 font-semibold">
+                <span className="tracking-wider">+ SPEC_CAD_V2</span>
+                <span className="flex items-center gap-1.5 text-emerald-600 font-bold tracking-wider">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  SYS_REV_{selectedVehicle.year}
+                </span>
+              </div>
+
+              <div>
+                {/* Header Info */}
+                <div className="flex items-start justify-between gap-4 mb-2">
+                  <div>
+                    <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-red-600 uppercase block mb-1">
+                      {selectedVehicle.year} GENERATION
+                    </span>
+                    <h3 className="text-3xl sm:text-5xl font-black font-heading text-slate-900 tracking-tight uppercase">
+                      {selectedVehicle.name}
+                    </h3>
+                  </div>
+
+                  <span className="text-xs font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-red-600 whitespace-nowrap">
+                    {selectedVehicle.type}
+                  </span>
+                </div>
+
+                {/* Tagline Quote */}
+                <p className="text-slate-600 text-base sm:text-lg font-serif italic mb-6">
+                  "{selectedVehicle.tagline}"
+                </p>
+
+                {/* Vehicle CAD/Image Box */}
+                <div className="relative aspect-[16/9] w-full rounded-2xl bg-black border border-slate-900 overflow-hidden flex items-center justify-center p-4 shadow-inner mb-6">
+                  {/* Camera Frame Top Left Overlay Tag */}
+                  <div className="absolute top-3 left-4 text-xs font-mono text-red-500/90 tracking-wider z-20 flex items-center gap-1.5 font-semibold">
+                    <span className="h-2 w-2 rounded-sm bg-red-500" />
+                    CAM_01 // CHASSIS_FRAME_LOCK
+                  </div>
+
+                  {/* Chassis Specs Bottom Right Overlay Tag */}
+                  <div className="absolute bottom-3 right-4 text-xs font-mono text-slate-300 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded z-20 font-semibold">
+                    ROLL_CAGE: CHROMOLY 4130
+                  </div>
+
+                  {/* Vehicle Image */}
+                  <img
+                    src={selectedVehicle.imagePlaceholder}
+                    alt={selectedVehicle.name}
+                    className="relative z-10 w-full h-full object-contain filter drop-shadow-2xl"
+                    onError={(e) => {
+                      const target = e.target as HTMLElement;
+                      target.style.display = 'none';
+                      const fallback = target.nextElementSibling as HTMLElement;
+                      if (fallback) fallback.style.display = 'flex';
+                    }}
+                  />
+
+                  {/* Image Fallback */}
+                  <div className="hidden relative z-10 flex-col items-center justify-center text-center p-6">
+                    <div className="w-12 h-12 rounded-full bg-slate-900 border border-red-600/40 flex items-center justify-center text-red-500 mb-2">
+                      <ImageIcon className="w-6 h-6" />
+                    </div>
+                    <span className="text-xs font-mono text-white font-bold uppercase tracking-widest">
+                      {selectedVehicle.name} CAD render
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Quick Spec Cards Strip */}
+              <div className="grid grid-cols-3 gap-3">
+                <div className="bg-slate-50/90 p-3.5 rounded-2xl border border-slate-100 text-center">
+                  <span className="text-xs font-mono uppercase tracking-widest text-slate-500 block mb-1 font-bold">
+                    TOP SPEED
+                  </span>
+                  <div className="flex items-baseline justify-center">
+                    <span className="text-2xl sm:text-3xl font-black font-heading text-red-600">
+                      {parseValUnit(selectedVehicle.topSpeed || 'N/A').num}
+                    </span>
+                    <span className="text-xs sm:text-sm font-mono text-slate-500 ml-1 font-medium">
+                      {parseValUnit(selectedVehicle.topSpeed || 'N/A').unit || 'kmph'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="bg-slate-50/90 p-3.5 rounded-2xl border border-slate-100 text-center">
+                  <span className="text-xs font-mono uppercase tracking-widest text-slate-500 block mb-1 font-bold">
+                    DRIVETRAIN
+                  </span>
+                  <div className="flex items-baseline justify-center">
+                    <span className="text-2xl sm:text-3xl font-black font-heading text-slate-900">
+                      {parseValUnit(selectedVehicle.drivetrain || '2 WD').num}
+                    </span>
+                    <span className="text-xs sm:text-sm font-mono text-slate-500 ml-1 font-medium">
+                      {parseValUnit(selectedVehicle.drivetrain || '2 WD').unit || 'WD'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="bg-slate-50/90 p-3.5 rounded-2xl border border-slate-100 text-center">
+                  <span className="text-xs font-mono uppercase tracking-widest text-slate-500 block mb-1 font-bold">
+                    DRY WEIGHT
+                  </span>
+                  <div className="flex items-baseline justify-center">
+                    <span className="text-2xl sm:text-3xl font-black font-heading text-slate-900">
+                      {parseValUnit(selectedVehicle.mass || 'N/A').num}
+                    </span>
+                    <span className="text-xs sm:text-sm font-mono text-slate-500 ml-1 font-medium">
+                      {parseValUnit(selectedVehicle.mass || 'N/A').unit || 'kg'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (5 cols): Technical Specs Sheet & Highlights */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+              
+              {/* Technical Specifications Sheet */}
+              <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/40">
+                <h4 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-red-600 mb-5 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-red-600" />
+                  <span>TECHNICAL SPECIFICATIONS SHEET</span>
+                </h4>
+
+                <div className="grid grid-cols-2 gap-3">
+                  {selectedVehicle.specs.map((spec, idx) => {
+                    const { num, unit } = parseValUnit(spec.value);
+                    const isRedAccent = spec.label.toLowerCase().includes('top speed') || spec.label.toLowerCase().includes('ground clearance');
+
+                    return (
+                      <div
+                        key={idx}
+                        className="bg-slate-50/90 p-3.5 rounded-2xl border border-slate-100 flex flex-col justify-between"
+                      >
+                        <span className="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-1 font-semibold">
+                          {spec.label}
+                        </span>
+                        <div className="flex items-baseline">
+                          <span className={`text-xl sm:text-2xl font-black font-heading ${isRedAccent ? 'text-red-600' : 'text-slate-900'}`}>
+                            {num}
+                          </span>
+                          {unit && (
+                            <span className="text-xs sm:text-sm font-mono text-slate-500 ml-1 font-normal">
+                              {unit}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Key Innovations & Highlights */}
+              <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/40 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-red-600 mb-5 flex items-center gap-2">
+                    <span className="text-red-600 text-base font-black">☆</span>
+                    <span>KEY INNOVATIONS & HIGHLIGHTS</span>
+                  </h4>
+
+                  <ul className="space-y-3.5">
+                    {selectedVehicle.innovations.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-medium">
+                        <span className="text-red-600 font-bold font-mono text-base shrink-0 mt-0.5">›</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Card Footer */}
+                <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-mono text-slate-600 font-semibold">
+                  <span>BAJA SAE INDIA</span>
+                  <span className="text-xs font-mono font-bold text-red-600 bg-red-50 border border-red-200/80 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-red-600" />
+                    Tested in Indore
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </Container>
+    </section>
+  );
+};
+
+export default TheGarage;

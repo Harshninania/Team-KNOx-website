@@ -1,0 +1,148 @@
+import React, { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, Filter, Shield } from 'lucide-react';
+import Container from '../ui/Container';
+import SectionHeading from '../ui/SectionHeading';
+import TeamMemberCard from '../ui/TeamMemberCard';
+import { TEAM_MEMBERS, DEPARTMENTS } from '../../data/content';
+
+export const Team: React.FC = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedDepartment, setSelectedDepartment] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const categories = ['All', 'Core Leads', 'Subsystem Leads', 'Executive Committee'];
+
+  const filteredMembers = useMemo(() => {
+    return TEAM_MEMBERS.filter((member) => {
+      const matchesCategory =
+        selectedCategory === 'All' || member.category === selectedCategory;
+      const matchesDepartment =
+        selectedDepartment === 'All' || member.department === selectedDepartment;
+      const matchesSearch =
+        member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        member.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        member.department.toLowerCase().includes(searchQuery.toLowerCase());
+
+      return matchesCategory && matchesDepartment && matchesSearch;
+    });
+  }, [selectedCategory, selectedDepartment, searchQuery]);
+
+  return (
+    <section id="team" className="py-24 bg-transparent border-b border-neutral-200/40 relative overflow-hidden">
+      <Container>
+        <SectionHeading
+          title="Meet Team KNOx"
+        />
+
+        {/* Filter Controls Bar */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12 bg-white/80 p-4 rounded-2xl border border-neutral-200 backdrop-blur-md shadow-lg">
+          {/* Category Tabs */}
+          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4.5 py-2.5 rounded-xl text-sm font-mono font-bold whitespace-nowrap transition-all duration-200 ${
+                  selectedCategory === cat
+                    ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                    : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Search & Department Dropdown */}
+          <div className="flex items-center gap-3 w-full md:w-auto">
+            {/* Search Input */}
+            <div className="relative flex-1 md:w-60">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search member or role..."
+                className="w-full bg-white border border-neutral-300 focus:border-red-600 text-neutral-900 text-sm pl-9 pr-3 py-2.5 rounded-xl outline-none transition-colors font-body shadow-sm"
+              />
+            </div>
+
+            {/* Department Select */}
+            <div className="relative">
+              <select
+                value={selectedDepartment}
+                onChange={(e) => setSelectedDepartment(e.target.value)}
+                className="bg-white border border-neutral-300 focus:border-red-600 text-neutral-900 text-sm px-3.5 py-2.5 rounded-xl outline-none cursor-pointer font-mono transition-colors appearance-none pr-9 shadow-sm font-bold"
+              >
+                <option value="All">All Departments</option>
+                {DEPARTMENTS.map((d) => (
+                  <option key={d.id} value={d.name}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+              <Filter className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+            </div>
+          </div>
+        </div>
+
+        {/* Member Cards Grid */}
+        <AnimatePresence mode="popLayout">
+          {filteredMembers.length > 0 ? (
+            <motion.div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {filteredMembers.map((member, index) => (
+                <TeamMemberCard key={member.id} member={member} index={index} />
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-center py-16 bg-white/80 rounded-2xl border border-neutral-200 shadow-sm"
+            >
+              <p className="text-neutral-700 font-body text-base">
+                No team members found matching your search criteria.
+              </p>
+              <button
+                onClick={() => {
+                  setSelectedCategory('All');
+                  setSelectedDepartment('All');
+                  setSearchQuery('');
+                }}
+                className="mt-4 text-sm font-mono text-red-600 hover:underline uppercase tracking-wider font-bold"
+              >
+                Reset Filters
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Leadership Banner */}
+        <div className="mt-16 bg-[#111111] text-white border border-neutral-800 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-red-600/20 border border-red-600/40 flex items-center justify-center text-red-600 shrink-0">
+              <Shield className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-lg font-bold text-white font-heading">
+                Driven by passion, forged in the workshop.
+              </h4>
+              <p className="text-sm text-neutral-300 font-body mt-0.5">
+                Our multidisciplinary team spends thousands of hours designing, machining, and testing every single year.
+              </p>
+            </div>
+          </div>
+          <a
+            href="#join"
+            className="shrink-0 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-mono font-bold text-sm uppercase tracking-widest rounded-xl transition-all shadow-md shadow-red-600/30 hover:scale-105"
+          >
+            Join Team KNOx
+          </a>
+        </div>
+      </Container>
+    </section>
+  );
+};
+
+export default Team;

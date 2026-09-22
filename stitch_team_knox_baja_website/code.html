@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&amp;family=Chivo:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-dim":"#111317","tertiary-container":"#8392a6","secondary-fixed-dim":"#ffb690","inverse-on-surface":"#2f3034","background":"#111317","on-primary-container":"#511500","on-background":"#e2e2e6","error":"#ffb4ab","tertiary-fixed":"#d4e4fa","surface-container-lowest":"#0c0e11","inverse-surface":"#e2e2e6","surface":"#111317","on-tertiary":"#233143","primary":"#ffb59c","on-error-container":"#ffdad6","tertiary":"#b9c8de","on-primary-fixed":"#390c00","secondary-fixed":"#ffdbca","secondary-container":"#ec6a06","primary-fixed-dim":"#ffb59c","surface-container":"#1e2023","secondary":"#ffb690","on-primary-fixed-variant":"#822700","on-primary":"#5c1900","on-surface":"#e2e2e6","on-tertiary-container":"#1c2b3c","surface-container-highest":"#333538","inverse-primary":"#aa3600","surface-variant":"#333538","on-secondary-container":"#4a1c00","primary-container":"#ff5708","surface-container-low":"#1a1c1f","on-error":"#690005","surface-tint":"#ffb59c","on-secondary-fixed":"#341100","surface-bright":"#37393d","on-secondary":"#552100","on-tertiary-fixed":"#0d1c2d","tertiary-fixed-dim":"#b9c8de","on-tertiary-fixed-variant":"#39485a","primary-fixed":"#ffdbcf","surface-container-high":"#282a2d","on-surface-variant":"#e5beb2","outline":"#ac897e","error-container":"#93000a","outline-variant":"#5c4037","on-secondary-fixed-variant":"#783200"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1.5rem","gutter":"1.5rem","margin":"2rem","space-md":"1rem","space-xl":"2.5rem"},"fontFamily":{"headline-xl-mobile":["Barlow Condensed"],"headline-xl":["Barlow Condensed"],"headline-md":["Barlow Condensed"],"display-hero":["Barlow Condensed"],"body-lg":["Chivo"],"headline-sm":["Barlow Condensed"],"display-hero-mobile":["Barlow Condensed"],"body-md":["Chivo"],"telemetry-data":["JetBrains Mono"],"headline-lg":["Barlow Condensed"],"label-tag":["Barlow Condensed"],"body-sm":["Chivo"],"label-code":["JetBrains Mono"]},"fontSize":{"headline-xl-mobile":["34px",{"lineHeight":"38px","fontWeight":"800"}],"headline-xl":["48px",{"lineHeight":"52px","fontWeight":"800"}],"headline-md":["28px",{"lineHeight":"32px","fontWeight":"700"}],"display-hero":["72px",{"lineHeight":"72px","fontWeight":"800"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-sm":["22px",{"lineHeight":"26px","fontWeight":"600"}],"display-hero-mobile":["44px",{"lineHeight":"46px","fontWeight":"800"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"telemetry-data":["20px",{"lineHeight":"24px","fontWeight":"700"}],"headline-lg":["36px",{"lineHeight":"40px","fontWeight":"700"}],"label-tag":["13px",{"lineHeight":"14px","fontWeight":"700"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-code":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}};</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.6)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm" data-path="about" href="#"><img alt="logo.png" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1W-DJBS9Grovt80srTpFq8d4U4wSYSMVtb1etMSmn6zggInMHktf4McruUDTBV-dcvvsda78N1Ym5sN6kWWm_pPlKHNoRHFO51xroVdI2IAjtD-H1KFzwSdeqJD2yO4ooUFmUfEgV89uDTnMM8DeAZlAEWV0aorGe8gByC8UmjSQxbBzcHsqw_s7SqBhoStBEqxp3y1J8zlalOzTIub1dwXlF3Yq5dmk4Yxaepg0Utk2Ba7S6iv5anbCcBlk7eQ0b7tEwX4SB2UIGg"/><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-wider uppercase text-on-surface leading-none">TEAM KNOx</span><span class="font-label-code text-label-code text-outline tracking-widest uppercase">SAE MOTORSPORT</span></div></a><div class="hidden xl:flex items-center ml-space-md px-space-sm py-space-xs bg-surface-container rounded"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse mr-space-xs"></span><span class="font-label-code text-label-code text-primary tracking-wider uppercase">SEASON 2025 // BAJA SAE INDIA READY</span></div></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary border-b-2 border-primary-container"><a aria-current="page" class="font-headline-sm uppercase tracking-wide transition-colors py-1 text-primary border-b-2 border-primary-container" data-path="about" href="#">ABOUT</a><a class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="stats" href="#">STATS</a><a class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="vehicle" href="#">VEHICLE</a><a class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="the-garage" href="#">THE GARAGE</a><a class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="team" href="#">TEAM</a><a class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="sponsors" href="#">SPONSORS</a><a class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="gallery" href="#">GALLERY</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center justify-center px-space-md py-space-xs bg-primary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider hover:bg-secondary-container hover:text-on-secondary-container transition-all shadow-[0_0_12px_rgba(255,87,8,0.35)]" data-path="join-us" href="#">JOIN US</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full text-on-surface select-none relative overflow-x-hidden">
+<!-- Scroll Progress Bar -->
+<div class="fixed top-20 left-0 h-1 bg-primary-container z-50 transition-all duration-75 shadow-[0_0_12px_rgba(255,87,8,0.8)]" id="scroll-progress" style="width: 0%;"></div>
+<!-- Ambient Background HUD Grid & Coordinate Markers -->
+<div class="fixed inset-0 pointer-events-none z-0 opacity-15" style="background-image: radial-gradient(#ff5708 0.75px, transparent 0.75px), linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 32px 32px, 96px 96px, 96px 96px;"></div>
+<!-- SECTION 1: HERO SECTION -->
+<section class="relative min-h-[92vh] flex flex-col justify-between px-gutter py-space-xl overflow-hidden" id="hero">
+<!-- Ambient Flare Glows -->
+<div class="absolute -top-40 -left-40 w-96 h-96 bg-primary-container/20 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute top-1/2 -right-40 w-[30rem] h-[30rem] bg-secondary-container/15 rounded-full blur-[160px] pointer-events-none"></div>
+<!-- HUD Coordinate Meta -->
+<div class="flex flex-wrap items-center justify-between text-outline font-label-code text-label-code tracking-widest uppercase gap-space-sm z-10">
+<div class="flex items-center gap-space-sm">
+<span class="inline-block w-2 h-2 bg-primary-container animate-ping"></span>
+<span class="text-primary font-bold">LAT 22.8465° N // LON 75.6791° E</span>
+<span class="text-surface-bright hidden sm:inline">|</span>
+<span class="hidden sm:inline text-tertiary">CIRCUIT: NATRAX ASIA PROVING GROUND</span>
+</div>
+<div class="flex items-center gap-space-md text-outline">
+<span class="text-primary">CAR SPEC: KNOX-GENVII</span>
+<span class="px-space-xs py-0.5 bg-surface-container-high rounded text-on-surface text-[10px]">CHASSIS #42</span>
+</div>
+</div>
+<!-- Hero Content & Massive Typography -->
+<div class="my-auto py-space-lg relative z-10 flex flex-col items-center text-center">
+<!-- Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-high/90 text-primary-container text-label-code font-label-code uppercase tracking-widest shadow-[0_0_15px_rgba(255,87,8,0.25)] mb-space-md border-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span>BAJA SAE INDIA ALL-TERRAIN VEHICLE TEAM</span>
+</div>
+<!-- Main Headline -->
+<h1 class="font-display-hero text-display-hero uppercase tracking-tighter text-on-surface drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] leading-none mb-space-xs scale-reveal">
+        TEAM <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-container to-secondary-container">KNOX</span>
+</h1>
+<!-- Subtitle -->
+<p class="font-headline-sm text-headline-sm uppercase text-tertiary max-w-3xl tracking-wide mb-space-lg text-balance">
+        Rugged Engineering. Off-Road Dominance. Building high-performance All-Terrain Vehicles from the ground up.
+      </p>
+<!-- Center Dynamic ATV Perspective Display -->
+<div class="relative w-full max-w-5xl group my-space-md">
+<!-- Reticle HUD Overlays -->
+<div class="absolute -top-3 -left-3 text-primary font-label-code text-xs select-none">┌ [SYS_ACTIVE]</div>
+<div class="absolute -top-3 -right-3 text-primary font-label-code text-xs select-none">┐ 2025.SPEC</div>
+<div class="absolute -bottom-3 -left-3 text-primary font-label-code text-xs select-none">└ SENSOR_LOCK</div>
+<div class="absolute -bottom-3 -right-3 text-primary font-label-code text-xs select-none">┘ TEL_NOMINAL</div>
+<div class="relative w-full h-[380px] md:h-[480px] lg:h-[540px] rounded-xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
+<!-- Main Hero ATV Image -->
+<img class="w-full h-full object-cover object-center filter saturate-125 transition-transform duration-700 ease-out group-hover:scale-105" data-alt="High adrenaline Baja SAE India buggy jumping over rocky rugged off-road dirt terrain kicking up explosive dust clouds with driver in race helmet under dramatic skies." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCukylWb0sXxuu6Z9HIR4_ktLD3x_DB2nLrgE_fHo1SfW7lyJbVxZGNhZetzWSjlEsxB4qUBbrijkCs3DM9qmvxxlDtwZHTYXtEWWpDb8Kw-sdVzN89xK8t_NqBrhyl_9r1AhknFXIsR0XtChpIUVP5DSwHDyIUc1mHHyJTJxxNqmahMNBJq2ybjPdGdbcAbb7ATx4sSHAyVw9wevxNUQNfyLD0QbsYQs2Q365nb0BphaTCoD8HrBmo_g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/30 to-transparent"></div>
+<!-- Real-time dynamic sensor HUD pins -->
+<div class="absolute top-8 left-6 md:left-12 flex flex-col gap-1 p-space-sm bg-surface-container-lowest/80 backdrop-blur-md rounded shadow-lg text-left">
+<span class="font-label-code text-label-code text-outline uppercase tracking-wider">SUSPENSION TRAVEL</span>
+<span class="font-telemetry-data text-telemetry-data text-primary leading-none">9.5 IN <span class="text-xs font-normal text-tertiary">FRONT / 10.2 IN REAR</span></span>
+</div>
+<div class="absolute top-8 right-6 md:right-12 flex flex-col gap-1 p-space-sm bg-surface-container-lowest/80 backdrop-blur-md rounded shadow-lg text-right">
+<span class="font-label-code text-label-code text-outline uppercase tracking-wider">ENGINE TORQUE</span>
+<span class="font-telemetry-data text-telemetry-data text-secondary-container leading-none">19.5 FT-LB <span class="text-xs font-normal text-tertiary">@ 2600 RPM</span></span>
+</div>
+<div class="absolute bottom-6 left-6 md:left-12 text-left hidden sm:block">
+<div class="px-space-sm py-1 bg-primary-container text-on-primary-container font-label-tag text-label-tag uppercase tracking-widest inline-block mb-1">PROVEN AT NATRAX</div>
+<p class="font-body-sm text-body-sm text-on-surface">Endurance durability tested across 4-hour uninterrupted continuous brutal rock courses.</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center justify-center gap-space-md mt-space-md z-10">
+<a class="px-space-xl py-space-sm bg-primary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider transition-all duration-300 hover:shadow-[0_0_24px_rgba(255,87,8,0.7)] hover:bg-secondary-container hover:text-on-secondary-container flex items-center gap-space-xs rounded" href="#vehicle">
+<span>EXPLORE VEHICLE</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="px-space-xl py-space-sm bg-surface-container text-on-surface font-headline-sm text-headline-sm uppercase tracking-wider transition-all duration-300 hover:bg-surface-bright flex items-center gap-space-xs rounded shadow-md" href="#stats">
+<span class="material-symbols-outlined text-primary text-[20px]">download</span>
+<span>TELEMETRY WHITEPAPER</span>
+</a>
+</div>
+</div>
+<!-- Quick Stats Ticker (Counts up on scroll) -->
+<div class="w-full bg-surface-container-lowest/90 backdrop-blur-lg rounded-lg p-space-md shadow-2xl z-10 mt-space-md">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md divide-y-0 text-center">
+<div class="flex flex-col items-center">
+<span class="font-label-code text-label-code text-outline tracking-wider uppercase mb-1">TOP VELOCITY</span>
+<div class="flex items-baseline gap-1 font-telemetry-data text-headline-xl text-primary">
+<span class="counter" data-target="62">0</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">KM/H</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary">Governed CVT Ratio</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-code text-label-code text-outline tracking-wider uppercase mb-1">0 - 40 KM/H ACCEL</span>
+<div class="flex items-baseline gap-1 font-telemetry-data text-headline-xl text-secondary-container">
+<span class="counter" data-decimal="1" data-target="3.4">0</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">SEC</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary">Quickest Launch Split</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-code text-label-code text-outline tracking-wider uppercase mb-1">GROUND CLEARANCE</span>
+<div class="flex items-baseline gap-1 font-telemetry-data text-headline-xl text-on-surface">
+<span class="counter" data-decimal="1" data-target="14.5">0</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">INCHES</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary">Obstacle Clearance</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-code text-label-code text-outline tracking-wider uppercase mb-1">TOTAL KERB WEIGHT</span>
+<div class="flex items-baseline gap-1 font-telemetry-data text-headline-xl text-primary-container">
+<span class="counter" data-target="182">0</span>
+<span class="font-label-tag text-label-tag text-on-surface-variant uppercase">KG</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary">Feat. 4130 Chromoly Frame</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: ABOUT / RACING PEDIGREE -->
+<section class="px-gutter py-space-xl relative z-10" id="about">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-primary uppercase tracking-widest mb-space-xs">
+<span class="text-primary-container font-bold">#01 //</span> RACING LEGACY &amp; MANDATE
+          </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface leading-none">
+            ENGINEERED TO CONQUER UNFORGIVING TERRAINS
+          </h2>
+</div>
+<p class="font-body-lg text-body-lg text-tertiary max-w-lg">
+          We are student innovators turning raw chromoly tubing and precision telemetry into India's most relentless off-road machines.
+        </p>
+</div>
+<!-- Bento Grid for About -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Big Story Card -->
+<div class="md:col-span-2 bg-surface-container rounded-xl p-space-xl relative overflow-hidden flex flex-col justify-between shadow-xl">
+<div class="relative z-10">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-high rounded text-xs font-label-code text-primary tracking-widest uppercase mb-space-md">
+<span>EST. 2012</span>
+<span>//</span>
+<span>12+ YEARS COMPETITION EXPERIENCE</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg uppercase text-on-surface mb-space-md">
+              From Concept Blueprints to the 4-Hour Brutal Endurance Proving Grounds
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
+              Competing at the national BAJA SAE India championships held at the world-renowned NATRAX testing tracks, Team KNOx conceptualizes, manufactures, validates, and races single-seater all-terrain vehicles designed to withstand extreme vertical drops, deep mud trenches, boulder crawls, and punishing high-speed banked turns.
+            </p>
+<p class="font-body-sm text-body-sm text-outline leading-relaxed">
+              Every weld, suspension knuckle, and gear mesh is engineered entirely in-house by our multi-disciplinary student crew, blending cutting-edge CAD topology optimization with hands-on fabrication rigor.
+            </p>
+</div>
+<div class="grid grid-cols-3 gap-space-sm mt-space-xl pt-space-md bg-surface-container-low p-space-md rounded-lg">
+<div>
+<span class="font-label-code text-label-code text-outline block">NATIONAL PARTICIPATIONS</span>
+<span class="font-telemetry-data text-headline-sm text-primary">14+ SEASONS</span>
+</div>
+<div>
+<span class="font-label-code text-label-code text-outline block">PODIUM FINISHES</span>
+<span class="font-telemetry-data text-headline-sm text-secondary-container">19 TROPHIES</span>
+</div>
+<div>
+<span class="font-label-code text-label-code text-outline block">ALUMNI ENGINEERS</span>
+<span class="font-telemetry-data text-headline-sm text-on-surface">180+ PLACED</span>
+</div>
+</div>
+</div>
+<!-- Pillar 1: Powertrain Optimization -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-xl">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[28px]">settings_input_component</span>
+</div>
+<span class="font-label-code text-label-code text-primary tracking-widest uppercase">PILLAR 01</span>
+<h4 class="font-headline-md text-headline-md uppercase text-on-surface mt-1 mb-space-sm">Custom CVT Calibration</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Tuning secondary and primary spring preloads alongside flyweight profiles ensures peak RPM matching for instantaneous launch acceleration out of steep rock trenches.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-lowest/60 p-space-sm rounded font-label-code text-[11px] text-tertiary">
+            CVT EFFICIENCY: 94.2% @ PEAK TORQUE
+          </div>
+</div>
+<!-- Pillar 2: Chassis Rigidity -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-xl">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[28px]">token</span>
+</div>
+<span class="font-label-code text-label-code text-primary tracking-widest uppercase">PILLAR 02</span>
+<h4 class="font-headline-md text-headline-md uppercase text-on-surface mt-1 mb-space-sm">Chassis Rigidity &amp; FEA</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Seamless cold-drawn seamless AISI 4130 alloy steel tubing triangulated for minimum roll-cage distortion under severe rollover impacts up to 5G vertical deceleration.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-lowest/60 p-space-sm rounded font-label-code text-[11px] text-tertiary">
+            TORSIONAL RIGIDITY: 1,420 NM/DEG
+          </div>
+</div>
+<!-- Pillar 3: Advanced Ergonomics -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-xl">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-secondary-fixed-dim mb-space-md">
+<span class="material-symbols-outlined text-[28px]">airline_seat_recline_extra</span>
+</div>
+<span class="font-label-code text-label-code text-primary tracking-widest uppercase">PILLAR 03</span>
+<h4 class="font-headline-md text-headline-md uppercase text-on-surface mt-1 mb-space-sm">Ergonomic Cockpit</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              FIA 5-point harness integration with custom vacuum-infused carbon seat shell minimizing spinal driver fatigue over grueling 4-hour non-stop race stints.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-lowest/60 p-space-sm rounded font-label-code text-[11px] text-tertiary">
+            DRIVER EGRESS SPEED: 3.8 SECONDS
+          </div>
+</div>
+<!-- Pillar 4: Suspension Kinematics -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-xl">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-[28px]">tune</span>
+</div>
+<span class="font-label-code text-label-code text-primary tracking-widest uppercase">PILLAR 04</span>
+<h4 class="font-headline-md text-headline-md uppercase text-on-surface mt-1 mb-space-sm">Kinematics &amp; Steer</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              100% Ackermann steering geometry integrated with decoupled high/low speed compression valves preventing bump steer on aggressive rock crawl courses.
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-lowest/60 p-space-sm rounded font-label-code text-[11px] text-tertiary">
+            TURNING RADIUS: 2.9 METERS
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: STATS & TELEMETRY DASHBOARD -->
+<section class="px-gutter py-space-xl bg-surface-container-lowest relative z-10" id="stats">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-primary uppercase tracking-widest mb-space-xs">
+<span class="text-primary-container font-bold">#02 //</span> LIVE SUBSYSTEM TELEMETRY
+          </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface leading-none">
+            SPECIFICATION MATRIX &amp; BENCH DATA
+          </h2>
+</div>
+<div class="flex items-center gap-space-sm font-label-code text-label-code">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-on-surface uppercase">DAQ SENSORS ONLINE (32 CHANNELS)</span>
+</div>
+</div>
+<!-- Telemetry Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- 1. ENGINE -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div>
+<div class="flex items-center justify-between font-label-code text-label-code text-outline mb-space-sm">
+<span class="text-primary uppercase font-bold">[SYS_ICE_01]</span>
+<span>FOUR-STROKE OHV</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-1">Briggs &amp; Stratton 10HP</h3>
+<span class="font-label-code text-sm text-secondary-container block mb-space-sm">Model 19 Vanguard Competition Spec</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Single-cylinder 305cc naturally aspirated air-cooled engine calibrated with custom high-flow intake plenum and dyno-matched straight runner exhaust.
+            </p>
+</div>
+<div class="space-y-space-xs font-label-code text-xs bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span class="text-tertiary">MAX RPM:</span>
+<span class="text-on-surface font-bold">3,800 RPM (GOVERNED)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">DISPLACEMENT:</span>
+<span class="text-on-surface font-bold">305 CC</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">FUEL TANK CAP:</span>
+<span class="text-primary font-bold">7.5 LITERS FIA COMPLIANT</span>
+</div>
+</div>
+</div>
+<!-- 2. CVT & TRANSMISSION -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div>
+<div class="flex items-center justify-between font-label-code text-label-code text-outline mb-space-sm">
+<span class="text-primary uppercase font-bold">[SYS_DRIVE_02]</span>
+<span>CONTINUOUSLY VARIABLE</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-1">Custom Tuned CVT</h3>
+<span class="font-label-code text-sm text-secondary-container block mb-space-sm">Dual Stage Reduction Gearbox</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              In-house designed CNC 7075-T6 aluminum casing with custom case-hardened helical reduction gears achieving 10.8:1 final drive multiplication.
+            </p>
+</div>
+<div class="space-y-space-xs font-label-code text-xs bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span class="text-tertiary">TRANSMISSION RATIO:</span>
+<span class="text-on-surface font-bold">3.83:1 LOW to 0.88:1 OD</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">GEARBOX REDUCTION:</span>
+<span class="text-on-surface font-bold">10.8:1 FINAL RATIO</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">HALF-SHAFTS:</span>
+<span class="text-primary font-bold">EN24 HARDENED STEEL</span>
+</div>
+</div>
+</div>
+<!-- 3. SUSPENSION FRONT -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div>
+<div class="flex items-center justify-between font-label-code text-label-code text-outline mb-space-sm">
+<span class="text-primary uppercase font-bold">[SYS_SUSP_03]</span>
+<span>FRONT DUAL WISHBONE</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-1">Fox Racing Float Shocks</h3>
+<span class="font-label-code text-sm text-secondary-container block mb-space-sm">Unequal Length A-Arm Geometry</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Pneumatic nitrogen-charged dampeners with variable velocity-sensitive valving absorbing severe impacts without catastrophic bottoming out.
+            </p>
+</div>
+<div class="space-y-space-xs font-label-code text-xs bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span class="text-tertiary">VERTICAL WHEEL TRAVEL:</span>
+<span class="text-on-surface font-bold">9.5 INCHES</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">CAMBER VARIATION:</span>
+<span class="text-on-surface font-bold">± 1.2 DEGREE FULL BUMP</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">UPRIGHT MATERIAL:</span>
+<span class="text-primary font-bold">AL 6061-T6 BILLET MACHINED</span>
+</div>
+</div>
+</div>
+<!-- 4. REAR SUSPENSION -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div>
+<div class="flex items-center justify-between font-label-code text-label-code text-outline mb-space-sm">
+<span class="text-primary uppercase font-bold">[SYS_SUSP_04]</span>
+<span>MULTI-LINK TRAILING ARM</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-1">Active Anti-Roll Geometry</h3>
+<span class="font-label-code text-sm text-secondary-container block mb-space-sm">3-Link Trailing Arm w/ Torsion Bar</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Constructed to isolate braking torque from suspension squat while delivering maximum traction over off-camber loose soil mounds.
+            </p>
+</div>
+<div class="space-y-space-xs font-label-code text-xs bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span class="text-tertiary">REAR TRAVEL:</span>
+<span class="text-on-surface font-bold">10.2 INCHES</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">ANTI-SQUAT GEOMETRY:</span>
+<span class="text-on-surface font-bold">64.5% CALCULATED</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">SWAY BAR:</span>
+<span class="text-primary font-bold">SPRING STEEL ADJUSTABLE</span>
+</div>
+</div>
+</div>
+<!-- 5. TIRES & RIMS -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div>
+<div class="flex items-center justify-between font-label-code text-label-code text-outline mb-space-sm">
+<span class="text-primary uppercase font-bold">[SYS_TIRE_05]</span>
+<span>OFF-ROAD TRACTION</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-1">Maxxis Razr 23" Tires</h3>
+<span class="font-label-code text-sm text-secondary-container block mb-space-sm">Lightweight Aluminum Beadlocks</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Knobby 6-ply directional tread pattern shedding wet clay and deep sand while maintaining lateral bite across high-speed chicanes.
+            </p>
+</div>
+<div class="space-y-space-xs font-label-code text-xs bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span class="text-tertiary">DIMENSIONS:</span>
+<span class="text-on-surface font-bold">23 x 7-10 FRONT / 23 x 8-10 REAR</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">OPERATING PRESSURE:</span>
+<span class="text-on-surface font-bold">4.5 - 6.0 PSI</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">WHEEL WEIGHT:</span>
+<span class="text-primary font-bold">5.8 KG PER CORNER</span>
+</div>
+</div>
+</div>
+<!-- 6. BRAKING & HYDRAULICS -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors">
+<div>
+<div class="flex items-center justify-between font-label-code text-label-code text-outline mb-space-sm">
+<span class="text-primary uppercase font-bold">[SYS_BRK_06]</span>
+<span>4-WHEEL HYDRAULIC</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-1">Drilled Disc Calipers</h3>
+<span class="font-label-code text-sm text-secondary-container block mb-space-sm">Independent Dual Master Cylinders</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              SAE brake-test validated for instantaneous 4-wheel lockup from top velocity on loose dry dirt within 4.2 meters distance.
+            </p>
+</div>
+<div class="space-y-space-xs font-label-code text-xs bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span class="text-tertiary">ROTOR MATERIAL:</span>
+<span class="text-on-surface font-bold">AISI 420 STAINLESS STEEL</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">BRAKE BIAS:</span>
+<span class="text-on-surface font-bold">60:40 ADJUSTABLE BAR</span>
+</div>
+<div class="flex justify-between">
+<span class="text-tertiary">LINE PRESSURE:</span>
+<span class="text-primary font-bold">850 PSI PEAK FORCE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetry Vector Visualization: Speed / RPM Dyno chart -->
+<div class="mt-space-xl bg-surface-container rounded-xl p-space-lg shadow-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-space-md gap-space-xs">
+<div>
+<span class="font-label-code text-label-code text-primary uppercase">DYNO BENCH // ACCELERATION PROFILE</span>
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface">Secondary Sheave Engagement vs Wheel RPM</h4>
+</div>
+<div class="flex items-center gap-space-md font-label-code text-xs">
+<span class="flex items-center gap-1 text-primary"><span class="w-3 h-0.5 bg-primary"></span> ENGINE RPM</span>
+<span class="flex items-center gap-1 text-secondary-container"><span class="w-3 h-0.5 bg-secondary-container"></span> WHEEL SPEED</span>
+</div>
+</div>
+<!-- Inline SVG Performance Dyno Graph -->
+<div class="w-full h-44 overflow-hidden">
+<svg class="w-full h-full stroke-current" preserveaspectratio="none" viewbox="0 0 1000 200">
+<!-- Grid Lines -->
+<line stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" x1="0" x2="1000" y1="40" y2="40"></line>
+<line stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" x1="0" x2="1000" y1="90" y2="90"></line>
+<line stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" x1="0" x2="1000" y1="140" y2="140"></line>
+<!-- Engine Curve (Primary) -->
+<path d="M0,180 C120,160 250,50 450,45 C650,40 850,38 1000,38" fill="none" stroke="#ffb59c" stroke-width="3"></path>
+<!-- Wheel Speed Curve (Secondary) -->
+<path d="M0,190 C150,188 300,160 500,110 C700,65 850,52 1000,50" fill="none" stroke="#ec6a06" stroke-dasharray="8 4" stroke-width="3"></path>
+<!-- Shaded Under Area -->
+<polygon fill="rgba(255, 87, 8, 0.08)" points="0,180 120,160 250,50 450,45 650,40 850,38 1000,38 1000,200 0,200"></polygon>
+</svg>
+</div>
+<div class="flex justify-between font-label-code text-[11px] text-outline mt-2">
+<span>0.0 SEC (IDLE)</span>
+<span>1.0 SEC (CVT LOCK)</span>
+<span>2.0 SEC (SHIFT POINT)</span>
+<span>3.4 SEC (40 KM/H)</span>
+<span>5.2 SEC (V-MAX 62 KM/H)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: VEHICLE SHOWCASE & CAD FEA VIEWER -->
+<section class="px-gutter py-space-xl relative z-10" id="vehicle">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-primary uppercase tracking-widest mb-space-xs">
+<span class="text-primary-container font-bold">#03 //</span> CAD &amp; STRUCTURAL ANATOMY
+          </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface leading-none">
+            FEA VERIFIED OFF-ROAD CHASSIS
+          </h2>
+</div>
+<div class="flex flex-wrap gap-2" id="cad-selector">
+<button class="cad-tab px-space-md py-1 rounded bg-primary-container text-on-primary-container font-headline-sm text-sm uppercase transition-colors" data-view="chassis" type="button">Chassis / Rollcage</button>
+<button class="cad-tab px-space-md py-1 rounded bg-surface-container text-tertiary font-headline-sm text-sm uppercase transition-colors hover:text-on-surface" data-view="drivetrain" type="button">Drivetrain &amp; CVT</button>
+<button class="cad-tab px-space-md py-1 rounded bg-surface-container text-tertiary font-headline-sm text-sm uppercase transition-colors hover:text-on-surface" data-view="suspension" type="button">Suspension &amp; Arms</button>
+<button class="cad-tab px-space-md py-1 rounded bg-surface-container text-tertiary font-headline-sm text-sm uppercase transition-colors hover:text-on-surface" data-view="brakes" type="button">Cockpit &amp; Safety</button>
+</div>
+</div>
+<!-- Interactive CAD Wireframe Section View -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<!-- Visual Display Card -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-md relative overflow-hidden shadow-2xl min-h-[420px] flex items-center justify-center">
+<div class="absolute top-4 left-4 font-label-code text-xs text-primary uppercase flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span id="cad-active-label">MODULE: 4130 CHROMOLY ROLL CAGE STRESS ANALYSIS</span>
+</div>
+<!-- Dynamic CAD Visualization Mock Image -->
+<div class="w-full h-80 relative flex items-center justify-center">
+<img class="w-full h-full object-contain filter contrast-125" data-alt="Technical CAD wireframe rendering of a BAJA SAE off-road tube frame chassis showing structural finite element stress distribution colors in neon orange, cyan, and deep graphite background." id="cad-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCezIMXhh30o0xqK2D0CDgJKCFogbGvpZbipMKoWGDaIW1szSUPU7I0wEgOg4ntIC0zn7D8m1S8FZo26O8fOead1wyGS0iWDkkzrWhLHko89cArQVKlhf0RCINiZJgSgHfnQyD5JX2wPFzXsfJTiliXnNtNiLykn5FsL49a5tyT8jbYmwMs76xaN8_mrsSIyOm-ytRc7F58Y3ojpHCFInuXh0D5_S-dS0-zNXIifBNFpbcmMoFnDU0uoA"/>
+</div>
+<div class="absolute bottom-4 right-4 font-label-code text-[11px] text-tertiary bg-surface-container-high/90 px-space-sm py-1 rounded">
+            FEA FACTOR OF SAFETY: 2.38 (FRONT IMPACT @ 35G)
+          </div>
+</div>
+<!-- Tech Spec Breakdown -->
+<div class="lg:col-span-4 space-y-space-md">
+<div class="bg-surface-container p-space-md rounded-xl shadow-md">
+<span class="font-label-code text-xs text-primary uppercase tracking-wider block mb-1">MATERIAL SPECIFICATION</span>
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-2">AISI 4130 Seamless Alloy Steel</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Specified OD 25.4mm x 1.65mm wall thickness for Primary Members (Roll Hoop, Side Impact Members) ensuring unyielding structural perimeter integrity.
+            </p>
+</div>
+<div class="bg-surface-container p-space-md rounded-xl shadow-md">
+<span class="font-label-code text-xs text-primary uppercase tracking-wider block mb-1">FEA SIMULATION ENGINE</span>
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-2">Ansys Mechanical Simulation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Subjected to 10,000N frontal impact load, 7,000N side impact, and 12,000N roll-over simulation conforming precisely to BAJA SAE 2025 rulebook limits.
+            </p>
+</div>
+<div class="bg-surface-container p-space-md rounded-xl shadow-md">
+<span class="font-label-code text-xs text-primary uppercase tracking-wider block mb-1">CUSTOM MACHINING</span>
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-2">5-Axis CNC Knuckles &amp; Hubs</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Lightened by 38% using generative structural ribbing without compromising shear strength during 6-foot high vertical drop landings.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: THE GARAGE / R&D WORKSHOP -->
+<section class="px-gutter py-space-xl bg-surface-container-low relative z-10" id="the-garage">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-primary uppercase tracking-widest mb-space-xs">
+<span class="text-primary-container font-bold">#04 //</span> THE PROVING GROUNDS
+          </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface leading-none">
+            INSIDE THE KNOx FABRICATION LAB
+          </h2>
+</div>
+<p class="font-body-lg text-body-lg text-tertiary max-w-md">
+          3,500 sq.ft. of industrial precision tooling, live chassis welding fixtures, dynamometers, and sleepless race prep.
+        </p>
+</div>
+<!-- Workshop Gallery Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Workshop 1 -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-lg group">
+<div class="h-56 relative overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Student motorsport engineers TIG welding a steel tubular rollcage in a dark industrial workshop with bright electrical welding arcs and sparks flying." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHLRz5undJfxVb3Tij_FlRABVf7aW3BVRRWeEb_A5I3jijRX6dCJ70yqszwLWphPL4e8LTZEcGPjjp5kxBEFLY3lTGI9V1syqFGb8P4t-S309EHEIBQxRwwim1q18Z6ITQlYKEs80xu_yBkfqZFzt5Xo0uBvIsJUpeK6kh6Za9VnaZKGroU9eaO7ug0coC7EEz_kSZ7apyfgxct3BTiH33Sxhj6bhZN1bKRDBV9fjgoBrsyM1hE8V_Jw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 bg-surface-container-lowest/80 text-primary font-label-code text-[11px] rounded">PRECISION WELDING</span>
+</div>
+<div class="p-space-md">
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-1">TIG &amp; MIG Fixturing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Full chassis alignment jigs ensuring 0.5mm dimensional tolerance across all suspension hardpoints.
+            </p>
+</div>
+</div>
+<!-- Workshop 2 -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-lg group">
+<div class="h-56 relative overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of a CNC milling machine carving an intricate aluminum suspension knuckle component with coolant spraying in a modern university motorsport garage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSjMaXAu9L60E_bgVaCvGdp3DPlnWBzxWbfkMRxGm7qFvjyRzUiI2RvdzRnJ1Afyp9kXHI-pKsUhvc0i55sngf-KMD_rwHp42qcpe6-DkHWsmXymVzqNiIPShQGjB1ACcEji3y3DREnM_Jta6xcHJZL91gw6zhhyvGcsIqgYw1xCSagE6s3NetTDTwECUN6Ef_fdLnUlnYAHdzcz2CqP6R1iG1SYo-vlkG4WicYganywFCaF_FicoBNg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 bg-surface-container-lowest/80 text-primary font-label-code text-[11px] rounded">CNC MACHINING</span>
+</div>
+<div class="p-space-md">
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-1">In-House CNC Milling</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Aerospace grade 7075-T6 billet uprights, steering tie rods, and differential carrier blocks.
+            </p>
+</div>
+</div>
+<!-- Workshop 3 -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-lg group">
+<div class="h-56 relative overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Engine testing dynamometer running a Briggs and Stratton small engine glowing exhaust header in a telemetry testing dyno room with monitors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6FBwQntaB-owErQsCNPN3gpYnifr6YZE4q-t78iUUu7QZjSk-tikdajjeW2e4ivnWLAEiOuZiB9PO3BsIMu5IYwH7xOrBKqBxLP_NFi--yJunD3ka2KUZKXGBdM_2Oh0swDq9bPjhvyv052UXIHFD-sMPGXqkCwNUZf-lks4iAj0jT8ZJDrggH3MqWp9wDELHnPCKiyWQFdrGF-wqTvDRe3B7H81rfeJldijzo7xaKfNjXY_u4Z7FWg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 bg-surface-container-lowest/80 text-primary font-label-code text-[11px] rounded">DYNO BENCH</span>
+</div>
+<div class="p-space-md">
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-1">Dynamometer Testing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Transient load testing for primary CVT engagement curves and exhaust pressure mapping.
+            </p>
+</div>
+</div>
+<!-- Workshop 4 -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-lg group">
+<div class="h-56 relative overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Race car pit crew working frantically during a pitstop on an off-road buggy changing mud tires and refueling under bright portable floodlights at night." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTDXUbP9dw7YYupsTV0Lo1zH86cYC2UCDL7eksQOVSeBJ9f12ZPe1m36y3k-UwZugtx1toASLoWwz0g4kg-l2pOUwi1_vYb8OPFbklUXMPK6u2gbwW_JpsOm9401kf5QwLGU3JCsKxS_vDNpneZLvBhgDt0Kg4iT1rgOTyEQda-QCLlrK8jtrJHUbjtdb_d6VvRMkOM5gy86cVsnJTE5bh7QB0NiyuHNMIgXLkXZftsW3Wuxjk1zVV8g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 bg-surface-container-lowest/80 text-primary font-label-code text-[11px] rounded">PIT CREW DRILLS</span>
+</div>
+<div class="p-space-md">
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-1">Endurance Pit Strategy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Sub-45-second tire replacement drills and rapid fuel-fill protocols practiced under competitive race scenarios.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: TEAM DIVISIONS & LEADERSHIP -->
+<section class="px-gutter py-space-xl relative z-10" id="team">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-primary uppercase tracking-widest mb-space-xs">
+<span class="text-primary-container font-bold">#05 //</span> PIT CREW &amp; CAD ENGINEERS
+          </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface leading-none">
+            ENGINEERING SPECIALISTS &amp; PILOTS
+          </h2>
+</div>
+<p class="font-body-lg text-body-lg text-tertiary max-w-sm">
+          A dedicated crew of 35 undergraduate engineers united by one goal: championship dominance.
+        </p>
+</div>
+<!-- Leadership Spotlight -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
+<!-- Lead 1: Captain / Lead Driver -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-xl flex flex-col justify-between group">
+<div class="relative h-72 rounded-lg overflow-hidden mb-space-md bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Portrait of an intense young race driver holding a black off-road helmet wearing racing team overalls in front of race pit garage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxzp23y6iySi6IiD4fzSREU1D7dKdNBmSgcU2MSDCAXqJEDcrWkj9zq_-2JRlea_jh-IRHwualQCmC-xVzG7wbRtuD7vLtiv98qULrPZtaMLExpcCB7EoLduf8PX3GVIN2c71g4jRsG1tzfLvlhiwhlHR2Hkf8XN7U9L0P5FN2EN5KbtIiKa5U-pNbf1Chvod_sDnTaz4c7mVQNHK3AM11Sz5O5PbJolre3MmvuIEx5zLBulHxTtvv9Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-3 px-space-sm py-0.5 bg-primary-container text-on-primary-container font-label-tag text-xs uppercase">RACE PILOT &amp; CAPTAIN</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Aryan Sengupta</h3>
+<span class="font-label-code text-label-code text-primary block mb-space-xs">TEAM CAPTAIN // CHASSIS LEAD</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Lead driver with 4 national race starts. Oversaw 4130 chromoly frame redesign cutting 14kg of dead structural mass.
+            </p>
+</div>
+</div>
+<!-- Lead 2: CTO / Powertrain -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-xl flex flex-col justify-between group">
+<div class="relative h-72 rounded-lg overflow-hidden mb-space-md bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Young female engineer with safety glasses holding digital calipers examining a custom CNC milled aluminum motorsport transmission part in a clean lab." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQKbzAdNKVVTQCXBd47R18G1ev1OhY3gpxgVaxOd2tntpHlWCGHTMlOyZp9-6_laiSMbPIMqk40z6EvAeQLr5Zfa_eXTRv4uIdcC4QuoYbPj-hGTKN1YXZt_mCeczjf2PbbTdHs8a-FAeCIUJd1pokF_oKgp2Yaq7srNwb7cmivoroPKnnTPEnFrlKG_GKFAchIPYWUZwBs2GcIsmCOaXgy8rz9m_Ch69om_JTBSEDq_-VPeYBTu8k0g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-3 px-space-sm py-0.5 bg-secondary-container text-on-secondary-container font-label-tag text-xs uppercase">CHIEF TECHNICAL OFFICER</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Rhea Deshmukh</h3>
+<span class="font-label-code text-label-code text-secondary-container block mb-space-xs">CTO // TRANSMISSION CHIEF</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Pioneered our dual-stage gear reduction box and custom CVT secondary cam profiling, boosting wheel torque by 18%.
+            </p>
+</div>
+</div>
+<!-- Lead 3: Suspension Lead -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-xl flex flex-col justify-between group">
+<div class="relative h-72 rounded-lg overflow-hidden mb-space-md bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Collegiate engineer in workshop analyzing vehicle telemetry laptop with Fox Racing Shox dampers on workbench in background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOTw7ZMAbZAJloINCtOUO1QahP-HG3D6uUlCxvMiSSsbUc9nTObALkJyA7WYHyVWOitB6mcLObAYU4dXTNT8ansSx9RoACT_0Vxfawd-xL_h2sv6oPyHxWRREdQJYQkSryTpCr3mpVElBfNb-v20upXao9o6aSnaqQyoM56nUd2QYpjcI4cUvNYBtokCzT3OJXE6zYKP13UIcuCJk4VZ65RHNKWCjYfXqb3Q7AHTPbdDWjbZ1TJEo0cA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-3 px-space-sm py-0.5 bg-surface-container-highest text-primary font-label-tag text-xs uppercase">VEHICLE DYNAMICS LEAD</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Vikram Rao</h3>
+<span class="font-label-code text-label-code text-tertiary block mb-space-xs">SUSPENSION &amp; DAQ LEAD</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Developed custom 32-channel STM32 data acquisition unit mapping real-time suspension travel and strain gauges over jumps.
+            </p>
+</div>
+</div>
+</div>
+<!-- Department Roster Badges -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-md">
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-md">DIVISIONAL STRUCTURE &amp; CAD DIVISIONS</h4>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-space-sm text-center">
+<div class="p-space-sm bg-surface-container-low rounded">
+<span class="font-headline-sm text-primary block">POWERTRAIN</span>
+<span class="font-label-code text-xs text-outline">8 ENGINEERS</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded">
+<span class="font-headline-sm text-secondary-container block">SUSPENSION</span>
+<span class="font-label-code text-xs text-outline">7 ENGINEERS</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded">
+<span class="font-headline-sm text-tertiary block">BRAKES &amp; SAFETY</span>
+<span class="font-label-code text-xs text-outline">5 ENGINEERS</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded">
+<span class="font-headline-sm text-on-surface block">CHASSIS &amp; FEA</span>
+<span class="font-label-code text-xs text-outline">9 ENGINEERS</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded">
+<span class="font-headline-sm text-primary-container block">OPERATIONS &amp; PR</span>
+<span class="font-label-code text-xs text-outline">6 MANAGERS</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: SPONSORS & PARTNERS -->
+<section class="px-gutter py-space-xl bg-surface-container-lowest relative z-10" id="sponsors">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-3xl mx-auto mb-space-xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 bg-surface-container rounded-full text-xs font-label-code text-primary uppercase tracking-widest mb-space-xs">
+          POWERED BY INDUSTRY LEADERS
+        </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface">
+          OUR TECHNICAL PARTNERS &amp; SPONSORS
+        </h2>
+<p class="font-body-md text-body-md text-tertiary mt-space-xs">
+          Team KNOx is proudly backed by engineering powerhouses providing cutting-edge simulation software, raw aerospace alloys, and championship-proven shock absorbers.
+        </p>
+</div>
+<!-- Sponsor Tiers Grid -->
+<div class="space-y-space-lg">
+<!-- Title & Platinum Sponsors -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-xl">
+<span class="font-label-code text-xs text-primary uppercase tracking-widest block text-center mb-space-md">TITLE &amp; PLATINUM INDUSTRIAL PARTNERS</span>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-lg items-center justify-items-center opacity-90">
+<div class="flex flex-col items-center">
+<span class="font-headline-md text-headline-md uppercase tracking-wider text-on-surface font-black">BRIGGS &amp; STRATTON</span>
+<span class="font-label-code text-[10px] text-tertiary tracking-widest">OFFICIAL POWERTRAIN PROVIDER</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-headline-md text-headline-md uppercase tracking-wider text-on-surface font-black">FOX RACING SHOX</span>
+<span class="font-label-code text-[10px] text-tertiary tracking-widest">DAMPING &amp; SUSPENSION</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-headline-md text-headline-md uppercase tracking-wider text-on-surface font-black">ANSYS SIMULATION</span>
+<span class="font-label-code text-[10px] text-tertiary tracking-widest">FEA &amp; CFD SOFTWARE GRANT</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-headline-md text-headline-md uppercase tracking-wider text-on-surface font-black">POLARIS ORV</span>
+<span class="font-label-code text-[10px] text-tertiary tracking-widest">TRANSMISSION HARDWARE</span>
+</div>
+</div>
+</div>
+<!-- Technical & Academic Partners -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-space-sm text-center">
+<div class="p-space-md bg-surface-container rounded-lg">
+<span class="font-headline-sm text-on-surface uppercase block font-bold">SOLIDWORKS</span>
+<span class="font-label-code text-[10px] text-outline">CAD MODELING</span>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg">
+<span class="font-headline-sm text-on-surface uppercase block font-bold">MOTUL</span>
+<span class="font-label-code text-[10px] text-outline">RACING LUBRICANTS</span>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg">
+<span class="font-headline-sm text-on-surface uppercase block font-bold">MAXXIS</span>
+<span class="font-label-code text-[10px] text-outline">MUD TERRAIN TIRES</span>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg">
+<span class="font-headline-sm text-on-surface uppercase block font-bold">BREMBO RACING</span>
+<span class="font-label-code text-[10px] text-outline">HYDRAULIC BRAKES</span>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg">
+<span class="font-headline-sm text-on-surface uppercase block font-bold">UNOMINDA</span>
+<span class="font-label-code text-[10px] text-outline">ELECTRICAL HARNESS</span>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg">
+<span class="font-headline-sm text-on-surface uppercase block font-bold">SAE INDIA</span>
+<span class="font-label-code text-[10px] text-outline">COLLEGIATE CHAPTER</span>
+</div>
+</div>
+</div>
+<!-- Sponsor Action Pitch -->
+<div class="mt-space-xl p-space-lg bg-surface-container-high rounded-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Become a Technical or Corporate Sponsor</h3>
+<p class="font-body-sm text-body-sm text-tertiary">Support hands-on collegiate engineering education while earning brand visibility on national race broadcasts.</p>
+</div>
+<a class="px-space-lg py-space-sm bg-primary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider rounded hover:bg-secondary-container transition-colors shrink-0" href="#join-us">
+          DOWNLOAD SPONSOR BROCHURE (PDF)
+        </a>
+</div>
+</div>
+</section>
+<!-- SECTION 8: GALLERY & RACE ARCHIVE -->
+<section class="px-gutter py-space-xl relative z-10" id="gallery">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-code text-label-code text-primary uppercase tracking-widest mb-space-xs">
+<span class="text-primary-container font-bold">#06 //</span> BATTLE TESTED MEDIA
+          </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface leading-none">
+            RACE ARCHIVE &amp; CIRCUIT SHOTS
+          </h2>
+</div>
+<p class="font-body-lg text-body-lg text-tertiary max-w-sm">
+          Snapshots of adrenaline, mud-soaked face shields, and victorious endurance check points.
+        </p>
+</div>
+<!-- Dynamic Masonry / Bento Grid Action Photos -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-space-md">
+<!-- Big highlight 1 -->
+<div class="md:col-span-2 md:row-span-2 relative h-[420px] rounded-xl overflow-hidden group bg-surface-container-lowest shadow-2xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Aggressive BAJA off-road vehicle launching into the air off a steep red dirt jump during the SAE endurance race with dust streaming behind." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPvjdycFfL8gvyO7iaBfMwsAlRtfWhi2YaAWMXeLCF86TvsoDEvatTcGckeEj6fbcsCljjhgPTO_dqQ_qHAw82SNVAbUt7c_qve8bUfwhGSZ83auClhZ1Tln9QOv8zp3U5UxbiRMSpoO2oDdWUjXO88unsztJi5xiIFfUkIEx5vFeArui2ZXi5qsAPmUFoQprNiHo36Vl8LtQPtkFwEO2oaiGn7EisDA17_UBa26NfF79MOeMsTM74MQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<span class="px-2 py-0.5 bg-primary-container text-on-primary-container font-label-tag text-xs uppercase mb-1 inline-block">AIR TIME // TABLETOP JUMP</span>
+<h4 class="font-headline-md text-headline-md uppercase text-on-surface">Pithampur Proving Grounds 2024</h4>
+</div>
+<span class="font-label-code text-xs text-primary font-bold">LAP 48/60</span>
+</div>
+</div>
+<!-- Gallery item 2 -->
+<div class="relative h-48 md:h-auto rounded-xl overflow-hidden group bg-surface-container-lowest shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of knobby Baja ATV tires ripping through muddy trench splashing muddy water violently in sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkgB8b1Dyq7l4sNl8R6VHmdc6siBT2RwpWGtkgkrR0VaoPJW9SUZ6uRx0WnZ-q1IBD71_BYz46LX5anoMF5Na4afCpJkuXXA7kNaUTveXnKqeSlJ4wLM1ShOcrRaIyflIaxcFn5r6v2r5lUOpOKZcT2txbmmTJj7djNamosw28g3wvOd-HMrtYM9XjCfFofK1XG5NxPVI1XjLNb5qYPuOh8HwtZNyfhB2YN7_5GddxrZuy8qARre2_tg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-label-code text-xs text-on-surface">MUD BOG TRACTION</span>
+</div>
+<!-- Gallery item 3 -->
+<div class="relative h-48 md:h-auto rounded-xl overflow-hidden group bg-surface-container-lowest shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Team engineers celebrating on podium holding a trophy with team banner in motorsport pit paddock." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBVmcANWFK8XUecR8bsPVDvOI_OsucNHE_8VkfZVMrN_bUQZ1AosQOxfn31pkLxIv7-rw27TDGjiTMkg26HW8vCCIgE0LVsqpjCY5q0pbxAsNntHPyqTYCcrFfrCPKZ0xx0bMfC29PHPwpAuRGViMnj_JkhI4uY5PWDFSSfHaqNdnshPI59GTyhxc2X9qTUp8kpUbXuwnq2HAMNq0nV7OdQD4VTIyPnJTspajIRHAMIeRnf_cYKZYpUA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-label-code text-xs text-primary">PODIUM OVERALL // 2ND</span>
+</div>
+<!-- Gallery item 4 -->
+<div class="relative h-48 md:h-auto rounded-xl overflow-hidden group bg-surface-container-lowest shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Night endurance race stint off-road racing vehicle with LED light bars illuminating dust cloud in the dark." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbBiULvPmT8yZcR7KYop8ojboVpRrw97xI7tNuWca89E26L1AWf2tULizEaz92ecWhQsVblbHjBiqJCDiy8_TztTzy_kk0prmYvh7QH167dnODzHRPyUMugVcWQ1G6pcIekHxaVDPd9rRvNOSSzGuOXtzqae-YkWmD0PeF0pBTMGOIVusce-5p_qJ7ZzNwLyvM6GdJSrs8993Ke4uFHGspSqBdL-_I7HYKBydVXlCY4vu9sU4To9VQLg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-label-code text-xs text-secondary-container">NIGHT STINT LIGHTBAR</span>
+</div>
+<!-- Gallery item 5 -->
+<div class="relative h-48 md:h-auto rounded-xl overflow-hidden group bg-surface-container-lowest shadow-md">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Baja car technical safety inspection by SAE judges inspecting roll cage weld junctions with clipboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBebBqLUmBC0FpnAfSSIxavZo1c4T_uF7Zmc0mRjbtqHZ4bUTJgVB97AgRFp33fRoqo4o3iZxQEBDb-tkqwtJIDKp7Ahq1h1q1sSsu8i25zk6o32VxLHeDsZnFycspByDfKLiFBBqbh6tJn0JhBmQKszSBtOEt5FzK4xW9c7ENQVG30mtVZJUbLkrrUyjA7DlvD9btjAYwctX323XPXdp3TLVtBV_G3W0g5roXVnHLTTyzjn7atZxVMAw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-label-code text-xs text-on-surface">TECH INSPECTION PASS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 9: RECRUITMENT / JOIN THE CREW -->
+<section class="px-gutter py-space-xl relative z-10" id="join-us">
+<div class="max-w-7xl mx-auto">
+<div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest p-space-xl shadow-2xl">
+<!-- Glow element -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-container/20 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-3xl relative z-10">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 bg-primary-container text-on-primary-container rounded font-label-tag text-xs uppercase mb-space-md">
+            RECRUITMENT OPEN: SEASON 2025 - 2026
+          </div>
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tight text-on-surface leading-none mb-space-md">
+            DO YOU HAVE WHAT IT TAKES TO BUILD A WINNING RACE CAR?
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg leading-relaxed">
+            Team KNOx is opening applications for passionate engineering minds across all college departments. Whether you live in SolidWorks CAD, love hands-on welding, write embedded firmware for DAQ telemetry, or drive corporate sponsorship deals—we need your dedication in our pit box.
+          </p>
+<!-- Roles Tag Cloud -->
+<div class="flex flex-wrap gap-2 mb-space-xl">
+<span class="px-3 py-1 bg-surface-container-lowest rounded text-primary font-label-code text-xs">SUSPENSION DYNAMICS</span>
+<span class="px-3 py-1 bg-surface-container-lowest rounded text-primary font-label-code text-xs">POWERTRAIN &amp; CVT</span>
+<span class="px-3 py-1 bg-surface-container-lowest rounded text-primary font-label-code text-xs">CHASSIS FEA</span>
+<span class="px-3 py-1 bg-surface-container-lowest rounded text-primary font-label-code text-xs">ELECTRONICS &amp; DAQ</span>
+<span class="px-3 py-1 bg-surface-container-lowest rounded text-primary font-label-code text-xs">SPONSORSHIP &amp; MEDIA</span>
+<span class="px-3 py-1 bg-surface-container-lowest rounded text-primary font-label-code text-xs">TEST PILOT RECRUIT</span>
+</div>
+<!-- Application Trigger & Contact Info -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md">
+<button class="px-space-xl py-space-md bg-primary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider rounded transition-all duration-300 hover:bg-secondary-container hover:shadow-[0_0_24px_rgba(255,87,8,0.7)] flex items-center justify-center gap-space-xs" id="apply-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">rocket_launch</span>
+<span>SUBMIT CREW CANDIDACY</span>
+</button>
+<div class="flex items-center gap-space-sm text-outline font-label-code text-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">lock_clock</span>
+<span>REGISTRATION CLOSES OCTOBER 15 // PHASE 1 SCREENING</span>
+</div>
+</div>
+<!-- Application Modal Container (Hidden by default) -->
+<div class="hidden mt-space-lg p-space-lg bg-surface-container-lowest rounded-xl shadow-2xl" id="application-dialog">
+<div class="flex justify-between items-center mb-space-md">
+<h4 class="font-headline-sm text-headline-sm uppercase text-primary">CADET APPLICATION PROTOCOL</h4>
+<button class="text-tertiary hover:text-on-surface" id="close-dialog" type="button"><span class="material-symbols-outlined">close</span></button>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-space-md" onsubmit="event.preventDefault(); alert('Application telemetry received! The technical leads will contact you for Phase 1 screening.');">
+<div>
+<label class="block font-label-code text-xs text-outline mb-1">[PARAM_01]: FULL NAME</label>
+<input class="w-full bg-surface-container px-space-sm py-2 rounded text-on-surface font-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Driver / Engineer Name" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-xs text-outline mb-1">[PARAM_02]: UNIVERSITY REG NO / ROLL</label>
+<input class="w-full bg-surface-container px-space-sm py-2 rounded text-on-surface font-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="RA211100..." required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-xs text-outline mb-1">[PARAM_03]: PRIMARY SUBSYSTEM INTEREST</label>
+<select class="w-full bg-surface-container px-space-sm py-2 rounded text-on-surface font-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container">
+<option>Suspension &amp; Steering</option>
+<option>Powertrain &amp; CVT Calibration</option>
+<option>Chassis &amp; Rollcage FEA</option>
+<option>Braking &amp; Hydraulics</option>
+<option>Telemetry, DAQ &amp; Wiring</option>
+<option>Media, Finance &amp; Logistics</option>
+</select>
+</div>
+<div>
+<label class="block font-label-code text-xs text-outline mb-1">[PARAM_04]: CONTACT PHONE (WHATSAPP)</label>
+<input class="w-full bg-surface-container px-space-sm py-2 rounded text-on-surface font-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<div class="md:col-span-2">
+<button class="w-full py-space-sm bg-primary-container text-on-primary-container font-headline-sm text-headline-sm uppercase rounded tracking-wider hover:bg-secondary-container transition-colors" type="submit">
+                  DISPATCH OFFICIAL TRANSMISSION TO CAPTAIN
+                </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Client-side Interactive Behavior -->
+<script>
+  // 1. Scroll Progress Bar
+  window.addEventListener('scroll', () => {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+    const progressBar = document.getElementById('scroll-progress');
+    if (progressBar) {
+      progressBar.style.width = progress + '%';
+    }
+  });
+
+  // 2. Animated Numerical Telemetry Counters on Scroll
+  const counters = document.querySelectorAll('.counter');
+  let counted = false;
+
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        counters.forEach(counter => {
+          const target = parseFloat(counter.getAttribute('data-target'));
+          const decimal = parseInt(counter.getAttribute('data-decimal')) || 0;
+          let current = 0;
+          const duration = 1600; // ms
+          const stepTime = 20;
+          const totalSteps = duration / stepTime;
+          const increment = target / totalSteps;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            counter.innerText = current.toFixed(decimal);
+          }, stepTime);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const heroSection = document.getElementById('hero');
+  if (heroSection) {
+    countObserver.observe(heroSection);
+  }
+
+  // 3. Vehicle CAD View Toggle Micro-interaction
+  const cadTabs = document.querySelectorAll('.cad-tab');
+  const cadLabel = document.getElementById('cad-active-label');
+  const cadData = {
+    'chassis': 'MODULE: 4130 CHROMOLY ROLL CAGE STRESS ANALYSIS',
+    'drivetrain': 'MODULE: CVT PRIMARY/SECONDARY REDUCTION GEARBOX',
+    'suspension': 'MODULE: FOX FLOAT EVOL DUAL WISHBONE GEOMETRY',
+    'brakes': 'MODULE: INDEPENDENT TANDEM HYDRAULIC DISCS'
+  };
+
+  cadTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      cadTabs.forEach(t => {
+        t.classList.remove('bg-primary-container', 'text-on-primary-container');
+        t.classList.add('bg-surface-container', 'text-tertiary');
+      });
+      tab.classList.add('bg-primary-container', 'text-on-primary-container');
+      tab.classList.remove('bg-surface-container', 'text-tertiary');
+
+      const view = tab.getAttribute('data-view');
+      if (cadLabel && cadData[view]) {
+        cadLabel.innerText = cadData[view];
+      }
+    });
+  });
+
+  // 4. Recruitment Dialog Toggle
+  const applyBtn = document.getElementById('apply-btn');
+  const appDialog = document.getElementById('application-dialog');
+  const closeDialog = document.getElementById('close-dialog');
+
+  if (applyBtn && appDialog) {
+    applyBtn.addEventListener('click', () => {
+      appDialog.classList.toggle('hidden');
+      if (!appDialog.classList.contains('hidden')) {
+        appDialog.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (closeDialog && appDialog) {
+    closeDialog.addEventListener('click', () => {
+      appDialog.classList.add('hidden');
+    });
+  }
+</script></main><footer class="w-full bg-surface-container-lowest text-on-surface-variant"><div class="w-full bg-surface-container-low px-gutter py-space-sm"><div class="flex flex-wrap items-center justify-between gap-space-sm font-label-code text-label-code"><span class="text-primary font-bold uppercase tracking-widest flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">speed</span> OFFICIAL TECHNICAL SPONSORS &amp; INDUSTRIAL PARTNERS</span><div class="flex items-center gap-space-lg text-outline font-bold"><span class="hover:text-on-surface transition-colors">BRIGGS &amp; STRATTON</span><span>//</span><span class="hover:text-on-surface transition-colors">FOX RACING SHOX</span><span>//</span><span class="hover:text-on-surface transition-colors">POLARIS ORV</span><span>//</span><span class="hover:text-on-surface transition-colors">ANYSYS ENGINEERING</span><span>//</span><span class="hover:text-on-surface transition-colors">SOLIDWORKS COLLABORATIVE</span></div></div></div><div class="w-full px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg"><div class="space-y-space-sm"><div class="flex items-center gap-space-xs"><span class="font-headline-lg text-headline-lg uppercase text-on-surface leading-none">TEAM KNOx</span></div><p class="font-body-sm text-body-sm text-outline-variant max-w-sm">Premier collegiate off-road engineering division competing in BAJA SAE events across national circuits. Designing, fabricating, and racing rugged single-seat prototypes.</p><div class="pt-space-xs flex items-center gap-space-sm font-label-code text-label-code text-outline"><span class="px-space-xs py-0.5 bg-surface-container rounded text-primary">CAR #42</span><span>SAE INDIA COLLEGIATE CHAPTER</span></div></div><div><h4 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-sm">ENGINEERING DIVISIONS</h4><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="vehicle" href="#">Powertrain &amp; CVT Calibration</a></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="vehicle" href="#">Suspension &amp; Steering Geometry</a></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="vehicle" href="#">Chassis &amp; Roll Cage FEA</a></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="vehicle" href="#">DAQ &amp; Telemetry Systems</a></li></ul></div><div><h4 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-sm">NAVIGATION INDEX</h4><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="stats" href="#">Dyno &amp; Lap Telemetry</a></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="the-garage" href="#">The Garage &amp; Workshop</a></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="team" href="#">Race Crew &amp; Engineering Staff</a></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">chevron_right</span><a class="hover:text-primary transition-colors" data-path="sponsors" href="#">Partnership Prospectus</a></li></ul></div><div><h4 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-sm">PIT LANE RADAR</h4><p class="font-body-sm text-body-sm text-outline-variant mb-space-sm">Subscribe for real-time pit updates, dyno reports, and testing footage from the proving grounds.</p><div class="flex"><input class="bg-surface-container px-space-sm py-space-xs font-label-code text-label-code text-on-surface placeholder:text-outline focus:outline-none flex-1" placeholder="CAD/ENG CONTACT EMAIL" type="email"/><button class="bg-primary-container text-on-primary-container px-space-sm py-space-xs font-headline-sm text-headline-sm uppercase hover:bg-secondary-container hover:text-on-secondary-container transition-all flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">send</span></button></div><div class="mt-space-sm flex items-center gap-space-md text-on-surface-variant"><a aria-label="Telemetry Stream" class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">podcasts</span></a><a aria-label="Circuit Location" class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">distance</span></a><a aria-label="Data Repository" class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">dataset</span></a><a aria-label="Mail Crew" class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">mail</span></a></div></div></div><div class="mt-space-xl pt-space-md bg-surface-container-low px-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-code text-label-code text-outline"><span>© 2025 TEAM KNOx RACING. BUILT FOR OFF-ROAD ENDURANCE. ALL RIGHTS RESERVED.</span><div class="flex items-center gap-space-md"><span class="text-primary">SYS_STATUS: NOMINAL</span><span>CAD REV: 2025.4.1</span></div></div></div></footer></body></html>

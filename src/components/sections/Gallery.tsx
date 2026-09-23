@@ -33,19 +33,19 @@ export const Gallery: React.FC = () => {
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: idx * 0.12 }}
                 whileHover={{ y: -8, scale: 1.02 }}
-                className="bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-red-600/60 rounded-3xl p-6 shadow-2xl flex flex-col justify-between group transition-all"
+                className="bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-orange-500/60 rounded-3xl p-6 shadow-2xl flex flex-col justify-between group transition-all"
               >
                 <div>
-                  <div className="relative aspect-[16/10] rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden mb-5 flex items-center justify-center group-hover:border-red-600/40 transition-colors">
-                    <div className="w-12 h-12 rounded-full bg-red-600/20 border border-red-600/40 flex items-center justify-center text-red-500 group-hover:scale-110 transition-transform">
+                  <div className="relative aspect-[16/10] rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden mb-5 flex items-center justify-center group-hover:border-orange-500/40 transition-colors">
+                    <div className="w-12 h-12 rounded-full bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-500 group-hover:scale-110 transition-transform">
                       <IconComp className="w-6 h-6" />
                     </div>
                   </div>
 
-                  <span className="text-xs font-mono font-bold text-red-500 uppercase tracking-widest block mb-1">
+                  <span className="text-xs font-mono font-bold text-orange-500 uppercase tracking-widest block mb-1">
                     {item.type.toUpperCase()}
                   </span>
-                  <h4 className="text-xl font-heading font-black text-white group-hover:text-red-500 transition-colors mb-2">
+                  <h4 className="text-xl font-heading font-black text-white group-hover:text-orange-500 transition-colors mb-2">
                     {item.title}
                   </h4>
                   <p className="text-xs text-neutral-400 font-body leading-relaxed">
@@ -55,7 +55,7 @@ export const Gallery: React.FC = () => {
 
                 <motion.button
                   whileHover={{ x: 4 }}
-                  className="mt-6 flex items-center gap-2 text-xs font-mono font-bold text-red-500 uppercase tracking-widest group-hover:underline"
+                  className="mt-6 flex items-center gap-2 text-xs font-mono font-bold text-orange-500 uppercase tracking-widest group-hover:underline"
                 >
                   <span>EXPLORE CONTENT</span>
                   <span>→</span>

@@ -62,12 +62,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #DC2626;
+  background: #FF5500;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B91C1C;
+  background: #EA580C;
 }
 
 /* Checkered Flag Strip */

@@ -69,13 +69,6 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ isLoaded, onDismis
             <div className="absolute inset-0 bg-black/60 pointer-events-none" />
           </div>
 
-          {/* TOP BRANDING HEADER */}
-          <div className="relative z-10 w-full max-w-6xl flex justify-between items-center">
-            <span className="text-sm font-mono text-gray-200 uppercase tracking-[0.25em] font-semibold border-l-2 border-red-600 pl-3">
-              BAJA SAE INDIA — TEAM KNOx
-            </span>
-          </div>
-
           {/* EXACT CENTER FOREGROUND OFFICIAL TEAM KNOX LOGO */}
           <div className="relative z-10 flex-1 flex flex-col items-center justify-center my-auto">
             <img
@@ -89,11 +82,11 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ isLoaded, onDismis
           <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center">
             <div className="w-full flex justify-between items-center mb-2 font-mono text-sm text-gray-200 tracking-widest font-medium">
               <span>LOADING...</span>
-              <span className="text-red-500 font-bold text-base">{progress}%</span>
+              <span className="text-orange-500 font-bold text-base">{progress}%</span>
             </div>
             <div className="w-full h-2.5 bg-neutral-900/90 rounded-full border border-neutral-700/60 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-red-600 to-orange-500 transition-all duration-100 ease-out"
+                className="h-full rounded-full bg-gradient-to-r from-orange-600 to-amber-500 transition-all duration-100 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>

@@ -31,11 +31,9 @@ export const TheGarage: React.FC = () => {
       </div>
 
       <Container className="relative z-10">
-        <SectionHeading
-          title="THE GARAGE"
-        />
+        <SectionHeading title="THE GARAGE" />
 
-        {/* Vehicle Generation Tabs matching screenshot design */}
+        {/* Vehicle Generation Tabs */}
         <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
           {GARAGE_VEHICLES.map((vehicle) => {
             const isActive = vehicle.id === selectedVehicleId;
@@ -43,13 +41,13 @@ export const TheGarage: React.FC = () => {
               <button
                 key={vehicle.id}
                 onClick={() => setSelectedVehicleId(vehicle.id)}
-                className={`relative px-6 py-3 rounded-full text-xs sm:text-sm font-mono font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
+                className={`relative px-6 py-3 rounded-full text-sm sm:text-base font-body font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
                   isActive
-                    ? 'bg-[#DC2626] text-white border border-[#DC2626] shadow-md shadow-red-600/20 scale-105'
+                    ? 'bg-orange-600 text-white border border-orange-600 shadow-md shadow-orange-600/20 scale-105'
                     : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200/90 shadow-xs'
                 }`}
               >
-                <span className={`h-2 w-2 rounded-full ${isActive ? 'bg-white' : 'bg-red-500'}`} />
+                <span className={`h-2.5 w-2.5 rounded-full ${isActive ? 'bg-white' : 'bg-orange-500'}`} />
                 <span>{vehicle.name} <span className={isActive ? 'text-white/80' : 'text-slate-400'}>({vehicle.year})</span></span>
               </button>
             );
@@ -81,7 +79,7 @@ export const TheGarage: React.FC = () => {
                 {/* Header Info */}
                 <div className="flex items-start justify-between gap-4 mb-2">
                   <div>
-                    <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-red-600 uppercase block mb-1">
+                    <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-orange-600 uppercase block mb-1">
                       {selectedVehicle.year} GENERATION
                     </span>
                     <h3 className="text-3xl sm:text-5xl font-black font-heading text-slate-900 tracking-tight uppercase">
@@ -89,7 +87,7 @@ export const TheGarage: React.FC = () => {
                     </h3>
                   </div>
 
-                  <span className="text-xs font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-red-600 whitespace-nowrap">
+                  <span className="text-xs font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-orange-600 whitespace-nowrap">
                     {selectedVehicle.type}
                   </span>
                 </div>
@@ -102,8 +100,8 @@ export const TheGarage: React.FC = () => {
                 {/* Vehicle CAD/Image Box */}
                 <div className="relative aspect-[16/9] w-full rounded-2xl bg-black border border-slate-900 overflow-hidden flex items-center justify-center p-4 shadow-inner mb-6">
                   {/* Camera Frame Top Left Overlay Tag */}
-                  <div className="absolute top-3 left-4 text-xs font-mono text-red-500/90 tracking-wider z-20 flex items-center gap-1.5 font-semibold">
-                    <span className="h-2 w-2 rounded-sm bg-red-500" />
+                  <div className="absolute top-3 left-4 text-xs font-mono text-orange-500/90 tracking-wider z-20 flex items-center gap-1.5 font-semibold">
+                    <span className="h-2 w-2 rounded-sm bg-orange-500" />
                     CAM_01 // CHASSIS_FRAME_LOCK
                   </div>
 
@@ -127,7 +125,7 @@ export const TheGarage: React.FC = () => {
 
                   {/* Image Fallback */}
                   <div className="hidden relative z-10 flex-col items-center justify-center text-center p-6">
-                    <div className="w-12 h-12 rounded-full bg-slate-900 border border-red-600/40 flex items-center justify-center text-red-500 mb-2">
+                    <div className="w-12 h-12 rounded-full bg-slate-900 border border-orange-600/40 flex items-center justify-center text-orange-500 mb-2">
                       <ImageIcon className="w-6 h-6" />
                     </div>
                     <span className="text-xs font-mono text-white font-bold uppercase tracking-widest">
@@ -144,7 +142,7 @@ export const TheGarage: React.FC = () => {
                     TOP SPEED
                   </span>
                   <div className="flex items-baseline justify-center">
-                    <span className="text-2xl sm:text-3xl font-black font-heading text-red-600">
+                    <span className="text-2xl sm:text-3xl font-black font-heading text-orange-600">
                       {parseValUnit(selectedVehicle.topSpeed || 'N/A').num}
                     </span>
                     <span className="text-xs sm:text-sm font-mono text-slate-500 ml-1 font-medium">
@@ -188,15 +186,15 @@ export const TheGarage: React.FC = () => {
               
               {/* Technical Specifications Sheet */}
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/40">
-                <h4 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-red-600 mb-5 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-red-600" />
+                <h4 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-orange-600 mb-5 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-orange-600" />
                   <span>TECHNICAL SPECIFICATIONS SHEET</span>
                 </h4>
 
                 <div className="grid grid-cols-2 gap-3">
                   {selectedVehicle.specs.map((spec, idx) => {
                     const { num, unit } = parseValUnit(spec.value);
-                    const isRedAccent = spec.label.toLowerCase().includes('top speed') || spec.label.toLowerCase().includes('ground clearance');
+                    const isOrangeAccent = spec.label.toLowerCase().includes('top speed') || spec.label.toLowerCase().includes('ground clearance');
 
                     return (
                       <div
@@ -207,7 +205,7 @@ export const TheGarage: React.FC = () => {
                           {spec.label}
                         </span>
                         <div className="flex items-baseline">
-                          <span className={`text-xl sm:text-2xl font-black font-heading ${isRedAccent ? 'text-red-600' : 'text-slate-900'}`}>
+                          <span className={`text-xl sm:text-2xl font-black font-heading ${isOrangeAccent ? 'text-orange-600' : 'text-slate-900'}`}>
                             {num}
                           </span>
                           {unit && (
@@ -225,15 +223,15 @@ export const TheGarage: React.FC = () => {
               {/* Key Innovations & Highlights */}
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/40 flex-1 flex flex-col justify-between">
                 <div>
-                  <h4 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-red-600 mb-5 flex items-center gap-2">
-                    <span className="text-red-600 text-base font-black">☆</span>
+                  <h4 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-orange-600 mb-5 flex items-center gap-2">
+                    <span className="text-orange-600 text-base font-black">☆</span>
                     <span>KEY INNOVATIONS & HIGHLIGHTS</span>
                   </h4>
 
                   <ul className="space-y-3.5">
                     {selectedVehicle.innovations.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-medium">
-                        <span className="text-red-600 font-bold font-mono text-base shrink-0 mt-0.5">›</span>
+                        <span className="text-orange-600 font-bold font-mono text-base shrink-0 mt-0.5">›</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -243,8 +241,8 @@ export const TheGarage: React.FC = () => {
                 {/* Card Footer */}
                 <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-mono text-slate-600 font-semibold">
                   <span>BAJA SAE INDIA</span>
-                  <span className="text-xs font-mono font-bold text-red-600 bg-red-50 border border-red-200/80 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-red-600" />
+                  <span className="text-xs font-mono font-bold text-orange-600 bg-orange-50 border border-orange-200/80 px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-orange-600" />
                     Tested in Indore
                   </span>
                 </div>

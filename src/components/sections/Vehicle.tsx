@@ -21,22 +21,22 @@ export const Vehicle: React.FC = () => {
             className="lg:col-span-6 bg-[#111111]/90 backdrop-blur-md border border-neutral-800 rounded-3xl p-8 flex flex-col justify-between shadow-2xl"
           >
             <div>
-              <span className="text-xs font-mono font-bold text-red-500 uppercase tracking-widest block mb-2">
+              <span className="text-sm sm:text-base font-heading font-bold text-orange-500 uppercase tracking-wider block mb-2">
                 FLAGSHIP ATV ARCHITECTURE
               </span>
-              <h3 className="text-4xl font-black font-heading text-white uppercase tracking-tight mb-3">
+              <h3 className="text-4xl sm:text-5xl font-black font-heading text-white uppercase tracking-tight mb-4">
                 {VEHICLE_DETAILS.name}
               </h3>
-              <p className="text-neutral-300 font-body text-base italic border-l-4 border-red-600 pl-3 mb-6">
+              <p className="text-neutral-200 font-serif italic text-base sm:text-lg border-l-4 border-orange-500 pl-4 mb-8">
                 "{VEHICLE_DETAILS.tagline}"
               </p>
 
-              <h4 className="text-sm font-mono font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-red-500" />
-                <span>Engineered Innovations</span>
+              <h4 className="text-base sm:text-lg font-heading font-bold text-orange-500 uppercase tracking-wider mb-5 flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-orange-500" />
+                <span>ENGINEERED INNOVATIONS</span>
               </h4>
 
-              <ul className="space-y-3">
+              <ul className="space-y-4">
                 {VEHICLE_DETAILS.features.map((feat, idx) => (
                   <motion.li
                     key={idx}
@@ -44,9 +44,9 @@ export const Vehicle: React.FC = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: idx * 0.1 }}
-                    className="flex items-start gap-2.5 text-sm text-neutral-300 font-body leading-relaxed"
+                    className="flex items-start gap-3 text-base sm:text-lg text-neutral-200 font-body leading-relaxed font-medium"
                   >
-                    <Zap className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                    <Zap className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </motion.li>
                 ))}
@@ -62,9 +62,9 @@ export const Vehicle: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-6 bg-[#111111]/90 backdrop-blur-md border border-neutral-800 rounded-3xl p-8 flex flex-col justify-between shadow-2xl"
           >
-            <h4 className="text-sm font-mono font-bold text-red-500 uppercase tracking-wider mb-6 flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-red-500" />
-              <span>Core Vehicle Parameters</span>
+            <h4 className="text-base sm:text-lg font-heading font-bold text-orange-500 uppercase tracking-wider mb-6 flex items-center gap-2">
+              <Cpu className="w-5 h-5 text-orange-500" />
+              <span>CORE VEHICLE PARAMETERS</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -75,13 +75,13 @@ export const Vehicle: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  whileHover={{ y: -4, borderColor: 'rgba(220, 38, 38, 0.5)' }}
-                  className="bg-neutral-900/90 p-4 rounded-2xl border border-neutral-800 transition-colors"
+                  whileHover={{ y: -4, borderColor: 'rgba(255, 85, 0, 0.5)' }}
+                  className="bg-neutral-900/90 p-5 rounded-2xl border border-neutral-800 transition-colors flex flex-col justify-center"
                 >
-                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block mb-1">
+                  <span className="text-xs sm:text-sm font-heading font-bold text-neutral-400 uppercase tracking-wider block mb-1.5">
                     {spec.label}
                   </span>
-                  <span className="text-sm font-bold font-mono text-white leading-snug block">
+                  <span className="text-base sm:text-lg font-bold font-body text-white leading-snug block">
                     {spec.value}
                   </span>
                 </motion.div>

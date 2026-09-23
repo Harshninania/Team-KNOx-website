@@ -35,11 +35,11 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         transition={{ duration: 0.6, delay: 0.2 }}
         className="flex items-center gap-1.5 mt-3 origin-center"
       >
-        <span className="w-6 h-1 bg-red-600 rounded-full"></span>
+        <span className="w-6 h-1 bg-orange-500 rounded-full"></span>
         <span className="w-2.5 h-1 bg-white rounded-full"></span>
-        <span className="w-1.5 h-1 bg-red-600 rounded-full"></span>
+        <span className="w-1.5 h-1 bg-orange-500 rounded-full"></span>
         <span className="w-2.5 h-1 bg-white rounded-full"></span>
-        <span className="w-6 h-1 bg-red-600 rounded-full"></span>
+        <span className="w-6 h-1 bg-orange-500 rounded-full"></span>
       </motion.div>
     </motion.div>
   );

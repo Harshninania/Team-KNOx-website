@@ -15,7 +15,7 @@ export const About: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          whileHover={{ borderColor: 'rgba(220, 38, 38, 0.4)' }}
+          whileHover={{ borderColor: 'rgba(255, 85, 0, 0.4)' }}
           className="max-w-4xl mx-auto bg-[#111111]/90 backdrop-blur-md border border-neutral-800 p-8 md:p-12 rounded-3xl shadow-2xl space-y-6 text-neutral-300 font-body leading-relaxed text-base md:text-lg transition-colors"
         >
           <motion.p
@@ -23,7 +23,7 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-white font-bold text-lg md:text-xl border-l-4 border-red-600 pl-4 py-1"
+            className="text-white font-bold text-lg md:text-xl border-l-4 border-orange-500 pl-4 py-1"
           >
             "{TEAM_INFO.mission}"
           </motion.p>

@@ -34,16 +34,16 @@ export const Sponsors: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               whileHover={{ y: -6, scale: 1.02 }}
-              className="bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-red-600/60 p-6 rounded-2xl shadow-xl transition-all group relative"
+              className="bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-orange-500/60 p-6 rounded-2xl shadow-xl transition-all group relative"
             >
               <div className="flex justify-between items-start mb-4">
-                <span className="text-xs font-mono font-bold text-red-500 uppercase tracking-widest px-2.5 py-1 rounded-full bg-red-600/10 border border-red-600/30">
+                <span className="text-xs font-mono font-bold text-orange-500 uppercase tracking-widest px-2.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/30">
                   {sponsor.tier}
                 </span>
-                <ExternalLink className="w-4 h-4 text-neutral-500 group-hover:text-red-500 transition-colors" />
+                <ExternalLink className="w-4 h-4 text-neutral-500 group-hover:text-orange-500 transition-colors" />
               </div>
 
-              <h4 className="text-xl font-heading font-black text-white group-hover:text-red-500 transition-colors mb-1">
+              <h4 className="text-xl font-heading font-black text-white group-hover:text-orange-500 transition-colors mb-1">
                 {sponsor.name}
               </h4>
               <p className="text-xs font-mono text-neutral-400">
@@ -62,7 +62,7 @@ export const Sponsors: React.FC = () => {
           className="mt-12 bg-neutral-900/90 border border-neutral-800 p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-red-600/20 border border-red-600/40 flex items-center justify-center text-red-500 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-orange-600/20 border border-orange-600/40 flex items-center justify-center text-orange-500 shrink-0">
               <ShieldAlert className="w-6 h-6" />
             </div>
             <div>
@@ -76,7 +76,7 @@ export const Sponsors: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
             href="#recruit"
-            className="shrink-0 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-full transition-all shadow-lg shadow-red-600/30"
+            className="shrink-0 px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-full transition-all shadow-lg shadow-orange-600/30"
           >
             Become a Sponsor
           </motion.a>

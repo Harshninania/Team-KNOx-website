@@ -21,7 +21,7 @@ export const JoinUs: React.FC = () => {
             className="lg:col-span-5 bg-[#111111]/90 backdrop-blur-md border border-neutral-800 rounded-3xl p-8 flex flex-col justify-between shadow-2xl"
           >
             <div>
-              <span className="text-xs font-mono font-bold text-red-500 uppercase tracking-widest block mb-2">
+              <span className="text-xs font-mono font-bold text-orange-500 uppercase tracking-widest block mb-2">
                 RECRUITMENT & CONTACT
               </span>
               <h3 className="text-3xl font-black font-heading text-white uppercase tracking-tight mb-4">
@@ -33,12 +33,12 @@ export const JoinUs: React.FC = () => {
 
               <div className="space-y-4 pt-4 border-t border-neutral-800 text-xs font-mono">
                 <div className="flex items-start gap-3 text-neutral-300">
-                  <MapPin className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
                   <span>{CONTACT_INFO.address}</span>
                 </div>
                 <div className="flex items-center gap-3 text-neutral-300">
-                  <Mail className="w-4 h-4 text-red-500 shrink-0" />
-                  <span className="text-red-500 font-bold">{CONTACT_INFO.email}</span>
+                  <Mail className="w-4 h-4 text-orange-500 shrink-0" />
+                  <span className="text-orange-500 font-bold">{CONTACT_INFO.email}</span>
                 </div>
               </div>
             </div>
@@ -49,7 +49,7 @@ export const JoinUs: React.FC = () => {
                 {['IG', 'LI', 'YT', 'FB'].map((platform) => (
                   <motion.a
                     key={platform}
-                    whileHover={{ scale: 1.1, backgroundColor: '#DC2626', color: '#FFFFFF' }}
+                    whileHover={{ scale: 1.1, backgroundColor: '#FF5500', color: '#FFFFFF' }}
                     href="#"
                     className="bg-neutral-900 border border-neutral-800 text-neutral-300 px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-colors"
                   >
@@ -79,7 +79,7 @@ export const JoinUs: React.FC = () => {
                   <input
                     type="text"
                     placeholder="John Doe"
-                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-red-600 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-body"
+                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-orange-500 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-body"
                   />
                 </div>
                 <div>
@@ -87,14 +87,14 @@ export const JoinUs: React.FC = () => {
                   <input
                     type="email"
                     placeholder="john@example.com"
-                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-red-600 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-body"
+                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-orange-500 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-body"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="text-xs font-mono text-neutral-400 block mb-1">INTERESTED DEPARTMENT</label>
-                <select className="w-full bg-neutral-900 border border-neutral-800 focus:border-red-600 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-mono cursor-pointer">
+                <select className="w-full bg-neutral-900 border border-neutral-800 focus:border-orange-500 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-mono cursor-pointer">
                   <option>Select Subsystem or Team Interest...</option>
                   <option>Steering & Suspension</option>
                   <option>Powertrain & Drivetrain</option>
@@ -110,7 +110,7 @@ export const JoinUs: React.FC = () => {
                 <textarea
                   rows={4}
                   placeholder="Tell us about your background or inquiry..."
-                  className="w-full bg-neutral-900 border border-neutral-800 focus:border-red-600 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-body resize-none"
+                  className="w-full bg-neutral-900 border border-neutral-800 focus:border-orange-500 text-white text-sm px-4 py-2.5 rounded-xl outline-none transition-colors font-body resize-none"
                 />
               </div>
 
@@ -118,7 +118,7 @@ export const JoinUs: React.FC = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-red-600/30 flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-orange-600 hover:bg-orange-500 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-orange-600/30 flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Inquiry</span>

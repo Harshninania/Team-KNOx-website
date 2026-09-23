@@ -11,6 +11,7 @@ import Sponsors from './components/sections/Sponsors';
 import Gallery from './components/sections/Gallery';
 import JoinUs from './components/sections/JoinUs';
 import LoadingScreen from './components/ui/LoadingScreen';
+import ScrollProgress from './components/ui/ScrollProgress';
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -39,6 +40,9 @@ function App() {
 
   return (
     <div className="relative min-h-screen bg-background text-text-primary selection:bg-accent selection:text-background">
+      {/* Scroll Position Telemetry Bar */}
+      <ScrollProgress />
+
       {/* Full Screen Loading Overlay */}
       {showLoadingScreen && (
         <LoadingScreen 

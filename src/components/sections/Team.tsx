@@ -11,7 +11,7 @@ export const Team: React.FC = () => {
   const [selectedDepartment, setSelectedDepartment] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['All', 'Core Leads', 'Subsystem Leads', 'Executive Committee'];
+  const categories = ['All', 'Core Leads', 'Subsystem Leads', 'Executive Committee', 'Engineers'];
 
   const filteredMembers = useMemo(() => {
     return TEAM_MEMBERS.filter((member) => {

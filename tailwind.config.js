@@ -20,6 +20,7 @@ export default {
         display: ["'Plus Jakarta Sans'", "'Inter'", "system-ui", "sans-serif"],
         heading: ["'Plus Jakarta Sans'", "'Inter'", "system-ui", "sans-serif"],
         body: ["'Inter'", "'Plus Jakarta Sans'", "system-ui", "sans-serif"],
+        handwriting: ["'Caveat'", "'Covered By Your Grace'", "cursive"],
       },
     },
   },

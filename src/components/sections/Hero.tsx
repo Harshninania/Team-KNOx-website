@@ -1,83 +1,145 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ChevronDown, Flame } from 'lucide-react';
-import Container from '../ui/Container';
+import { ChevronDown } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center pt-24 pb-16 bg-surface/30 grid-lines relative overflow-hidden">
-      {/* Dynamic Background Orange Glow */}
-      <motion.div
-        animate={{ opacity: [0.2, 0.45, 0.2], scale: [0.95, 1.05, 0.95] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-600/15 rounded-full blur-[140px] pointer-events-none"
+    <section
+      id="hero"
+      className="relative w-full h-screen flex items-center overflow-hidden bg-black text-white select-none"
+    >
+      {/* ───────────── BACKGROUND IMAGE LAYERS ───────────── */}
+
+      {/* Image 1 — Ken Burns zoom + crossfade */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <img
+          src="/images/main landing/main_hero_image.jpg"
+          alt=""
+          className="w-full h-full object-cover object-center animate-hero-bg-1"
+          draggable={false}
+        />
+      </div>
+
+      {/* Image 2 — Counter-phased Ken Burns */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <img
+          src="/images/main landing/car2.jpeg"
+          alt=""
+          className="w-full h-full object-cover object-center animate-hero-bg-2"
+          draggable={false}
+        />
+      </div>
+
+      {/* ───────────── OVERLAYS ───────────── */}
+
+      {/* Directional left-to-right gradient — heavy on text side, clear on vehicle side */}
+      <div
+        className="absolute inset-0 z-[1]"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.15) 68%, rgba(0,0,0,0.08) 100%)',
+        }}
       />
 
-      <Container className="flex flex-col items-center justify-center text-center relative z-10">
-        {/* Main Title */}
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.92, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-6xl sm:text-7xl md:text-9xl font-black font-heading text-white mb-6 leading-none tracking-tight uppercase drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]"
-        >
-          TEAM KNO<span className="text-orange-500 inline-block transform hover:rotate-6 transition-transform">x</span>
-        </motion.h1>
+      {/* Subtle warm radial glow around vehicle area — draws eye without being obvious */}
+      <div
+        className="absolute inset-0 z-[1]"
+        style={{
+          background:
+            'radial-gradient(ellipse at 70% 55%, rgba(255,85,0,0.06) 0%, transparent 55%)',
+        }}
+      />
 
-        {/* Tagline / Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="text-lg sm:text-2xl text-neutral-300 max-w-3xl mb-10 font-body leading-relaxed"
-        >
-          Rugged Engineering. Off-Road Dominance. Building high-performance All-Terrain Vehicles from the ground up.
-        </motion.p>
+      {/* Top vignette for navbar readability */}
+      <div className="absolute top-0 inset-x-0 h-36 bg-gradient-to-b from-black/60 to-transparent z-[1]" />
 
-        {/* Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-16"
-        >
-          <motion.a
-            href="#garage"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-8 py-4 bg-orange-600 hover:bg-orange-500 text-white font-mono font-bold text-sm uppercase tracking-widest rounded-full transition-all shadow-xl shadow-orange-600/30 flex items-center gap-2"
+      {/* Bottom vignette — blends hero into next section */}
+      <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-[1]" />
+
+      {/* ───────────── CONTENT ───────────── */}
+
+      <div className="relative z-10 w-full flex flex-col justify-center h-full px-6 sm:px-12 md:px-[8vw] lg:px-[9vw]">
+        <div className="max-w-2xl">
+
+          {/* ── Racing Accent Stripe ── */}
+          <div
+            className="hero-stripe h-[3px] bg-orange-500 rounded-full mb-7 hero-text-reveal"
+            style={{ animationDelay: '0.1s' }}
+          />
+
+          {/* ── Eyebrow ── */}
+          <p
+            className="hero-text-reveal text-orange-400 font-heading font-extrabold uppercase tracking-[0.22em] text-[11px] sm:text-[13px] md:text-[14px] mb-5 flex items-center gap-2.5"
+            style={{ animationDelay: '0.25s' }}
           >
-            <Flame className="w-4 h-4" />
-            <span>EXPLORE GARAGE</span>
-          </motion.a>
+            <span className="inline-block w-2 h-2 rounded-full bg-orange-500" />
+            OFFICIAL OFF-ROAD RACING TEAM OF IIT ROORKEE
+          </p>
 
-          <motion.a
-            href="#about"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-8 py-4 bg-neutral-900/90 hover:bg-neutral-800 text-white border border-neutral-700 font-mono font-bold text-sm uppercase tracking-widest rounded-full transition-all backdrop-blur-md shadow-lg"
+          {/* ── Main Headline ── */}
+          <h1
+            className="hero-text-reveal text-[36px] sm:text-[52px] md:text-[64px] lg:text-[76px] font-black font-display text-white leading-[0.98] tracking-[-0.02em] mb-7 drop-shadow-[0_4px_30px_rgba(0,0,0,0.6)]"
+            style={{ animationDelay: '0.4s' }}
           >
-            OUR STORY
-          </motion.a>
-        </motion.div>
+            Where the{' '}
+            <span className="font-handwriting not-italic text-orange-500 text-[48px] sm:text-[66px] md:text-[80px] lg:text-[92px] inline-block -rotate-2 mx-1 tracking-normal normal-case leading-none drop-shadow-[0_2px_20px_rgba(255,85,0,0.4)]">
+              road
+            </span>{' '}
+            ends,
+            <br />
+            our{' '}
+            <span className="text-orange-500">drive</span>{' '}
+            begins.
+          </h1>
 
-        {/* Bouncing Scroll Prompt */}
-        <motion.a
-          href="#about"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="flex flex-col items-center gap-2 text-xs font-mono text-neutral-400 hover:text-orange-500 uppercase tracking-widest transition-colors cursor-pointer"
-        >
-          <span>SCROLL TO EXPLORE</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          {/* ── Sub-tagline ── */}
+          <p
+            className="hero-text-reveal text-[18px] sm:text-[22px] md:text-[26px] text-neutral-200 font-body font-medium tracking-wide leading-relaxed max-w-lg"
+            style={{ animationDelay: '0.6s' }}
           >
-            <ChevronDown className="w-5 h-5 text-orange-500" />
-          </motion.div>
-        </motion.a>
-      </Container>
+            No shortcuts. No pavement. Pure off-road grit.
+          </p>
+
+          {/* ── CTA Row ── */}
+          <div
+            className="hero-text-reveal flex flex-wrap items-center gap-4 mt-10"
+            style={{ animationDelay: '0.8s' }}
+          >
+            <a
+              href="#garage"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 bg-orange-600 hover:bg-orange-500 text-white font-heading font-extrabold text-sm uppercase tracking-widest rounded-lg transition-all duration-200 shadow-lg shadow-orange-600/25 hover:shadow-orange-500/40 hover:-translate-y-0.5"
+            >
+              <svg className="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Explore the Garage
+            </a>
+
+            <a
+              href="#about"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/[0.08] hover:bg-white/[0.15] text-white border border-white/20 hover:border-orange-500/50 font-heading font-bold text-sm uppercase tracking-widest rounded-lg backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Our Story
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* ───────────── SCROLL INDICATOR ───────────── */}
+
+      <a
+        href="#about"
+        className="hero-text-reveal absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1"
+        style={{ animationDelay: '1.2s' }}
+      >
+        <span className="text-[10px] sm:text-[11px] font-heading font-bold text-neutral-400 uppercase tracking-[0.3em]">
+          Scroll
+        </span>
+        <ChevronDown className="w-4 h-4 text-orange-500 hero-scroll-bounce" />
+      </a>
+
+      {/* ───────────── BOTTOM RACING STRIPE ───────────── */}
+
+      <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-orange-500 to-transparent opacity-50 z-10" />
     </section>
   );
 };

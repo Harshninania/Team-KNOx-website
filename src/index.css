@@ -91,3 +91,64 @@
     transform: rotate(360deg);
   }
 }
+
+/* Hero Background Cinematic Crossfade & Slow Zoom (Ken Burns Effect)
+   Total cycle: 18s — each image holds ~7.5s with a 1.5s crossfade overlap */
+@keyframes heroZoomFade1 {
+  0%   { opacity: 1; transform: scale(1.00); }
+  40%  { opacity: 1; transform: scale(1.05); }
+  50%  { opacity: 0; transform: scale(1.07); }
+  88%  { opacity: 0; transform: scale(1.00); }
+  100% { opacity: 1; transform: scale(1.00); }
+}
+
+@keyframes heroZoomFade2 {
+  0%   { opacity: 0; transform: scale(1.00); }
+  40%  { opacity: 0; transform: scale(1.00); }
+  50%  { opacity: 1; transform: scale(1.00); }
+  88%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.07); }
+}
+
+.animate-hero-bg-1 {
+  animation: heroZoomFade1 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hero-bg-2 {
+  animation: heroZoomFade2 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Hero Text — staggered entrance (runs once) */
+@keyframes heroTextReveal {
+  0%   { opacity: 0; transform: translateY(28px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text-reveal {
+  opacity: 0;
+  animation: heroTextReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Racing accent stripe pulse */
+@keyframes stripePulse {
+  0%, 100% { opacity: 0.70; width: 56px; }
+  50%      { opacity: 1;    width: 80px; }
+}
+
+.hero-stripe {
+  animation: stripePulse 3s ease-in-out infinite;
+  will-change: width, opacity;
+}
+
+/* Scroll indicator bounce */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(8px); opacity: 1; }
+}
+
+.hero-scroll-bounce {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+

@@ -186,118 +186,68 @@ export const VEHICLE_DETAILS: VehicleDetails = {
   ]
 };
 
-export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: "1",
-    name: "AARAV SHARMA",
-    role: "Team Captain",
-    department: "Core Team",
-    category: "Core Leads",
-    branch: "Mechanical Engineering",
-    academicYear: "4th Year",
-    linkedin: "https://linkedin.com",
-    email: "aarav@iitr.ac.in"
-  },
-  {
-    id: "2",
-    name: "ROHAN VERMA",
-    role: "Vice Captain & Technical Lead",
-    department: "Core Team",
-    category: "Core Leads",
-    branch: "Mechanical Engineering",
-    academicYear: "4th Year",
-    linkedin: "https://linkedin.com",
-    email: "rohan@iitr.ac.in"
-  },
-  {
-    id: "3",
-    name: "ANANYA GUPTA",
-    role: "Head of Marketing & Sponsorship",
-    department: "Marketing and Sponsorship",
-    category: "Executive Committee",
-    branch: "Production & Industrial Engg.",
-    academicYear: "3rd Year",
-    linkedin: "https://linkedin.com",
-    email: "ananya@iitr.ac.in"
-  },
-  {
-    id: "4",
-    name: "VIKRAMADITYA SINGH",
-    role: "CAE Subsystem Lead",
-    department: "CAE",
-    category: "Subsystem Leads",
-    branch: "Mechanical Engineering",
-    academicYear: "3rd Year",
-    linkedin: "https://linkedin.com",
-    email: "vikram@iitr.ac.in"
-  },
-  {
-    id: "5",
-    name: "PRIYA NAIR",
-    role: "Suspension Lead",
-    department: "Suspension Vertical",
-    category: "Subsystem Leads",
-    branch: "Engineering Physics",
-    academicYear: "3rd Year",
-    linkedin: "https://linkedin.com",
-    email: "priya@iitr.ac.in"
-  },
-  {
-    id: "6",
-    name: "DEVANSH PATEL",
-    role: "Powertrain Lead",
-    department: "Powertrain",
-    category: "Subsystem Leads",
-    branch: "Mechanical Engineering",
-    academicYear: "3rd Year",
-    linkedin: "https://linkedin.com",
-    email: "devansh@iitr.ac.in"
-  },
-  {
-    id: "7",
-    name: "SIDDHARTH JOSHI",
-    role: "Steering Lead",
-    department: "Steering",
-    category: "Subsystem Leads",
-    branch: "Metallurgical & Materials",
-    academicYear: "3rd Year",
-    linkedin: "https://linkedin.com",
-    email: "siddharth@iitr.ac.in"
-  },
-  {
-    id: "8",
-    name: "KAVYA IYER",
-    role: "Braking Lead",
-    department: "Braking",
-    category: "Subsystem Leads",
-    branch: "Mechanical Engineering",
-    academicYear: "2nd Year",
-    linkedin: "https://linkedin.com",
-    email: "kavya@iitr.ac.in"
-  },
-  {
-    id: "9",
-    name: "ADITYA ROY",
-    role: "Electrical & Telemetry Lead",
-    department: "Electrical",
-    category: "Subsystem Leads",
-    branch: "Electrical Engineering",
-    academicYear: "3rd Year",
-    linkedin: "https://linkedin.com",
-    email: "aditya@iitr.ac.in"
-  },
-  {
-    id: "10",
-    name: "MEERA AGARWAL",
-    role: "Sponsorship Manager",
-    department: "Marketing and Sponsorship",
-    category: "Executive Committee",
-    branch: "Chemical Engineering",
-    academicYear: "2nd Year",
-    linkedin: "https://linkedin.com",
-    email: "meera@iitr.ac.in"
+import rawTeamMembers from '../../data.js';
+
+interface RawTeamMember {
+  id: number;
+  name: string;
+  position: string;
+  year: string;
+  department: string | null;
+  image?: string | null;
+  photoUrl?: string | null;
+  linkedin?: string | null;
+}
+
+function mapRawToTeamMember(raw: RawTeamMember): TeamMember {
+  const pos = raw.position ? raw.position.trim() : '';
+  const posLower = pos.toLowerCase();
+
+  let category: TeamMember['category'] = 'Engineers';
+  if (posLower.includes('secretary') || posLower.includes('captain')) {
+    category = 'Core Leads';
+  } else if (posLower.includes('head') || posLower.includes('lead')) {
+    category = 'Subsystem Leads';
+  } else if (posLower.includes('executive') || posLower.includes('manager')) {
+    category = 'Executive Committee';
+  } else {
+    category = 'Engineers';
   }
-];
+
+  let department = 'Core Team';
+  if (posLower.includes('electrical') || posLower.includes('e-powertrain')) {
+    department = 'Electrical';
+  } else if (posLower.includes('cae')) {
+    department = 'CAE (Computer-Aided Engineering)';
+  } else if (posLower.includes('suspension')) {
+    department = 'Suspension Vertical';
+  } else if (posLower.includes('braking')) {
+    department = 'Braking';
+  } else if (posLower.includes('steering')) {
+    department = 'Steering';
+  } else if (posLower.includes('marketing')) {
+    department = 'Marketing and Sponsorship';
+  } else if (posLower.includes('powertrain')) {
+    department = 'Powertrain';
+  } else {
+    department = 'Core Team';
+  }
+
+  return {
+    id: String(raw.id),
+    name: raw.name,
+    role: pos || 'Team Member',
+    department,
+    category,
+    branch: raw.department || undefined,
+    academicYear: raw.year || undefined,
+    linkedin: raw.linkedin || undefined,
+    image: undefined, // Per user directive: "dont use image link given in data.js"
+  };
+}
+
+export const TEAM_MEMBERS: TeamMember[] = (rawTeamMembers as RawTeamMember[]).map(mapRawToTeamMember);
+
 
 export const SPONSORS: Sponsor[] = [
   {

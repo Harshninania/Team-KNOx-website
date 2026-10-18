@@ -4,7 +4,7 @@ import { Search, Filter, Shield } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
 import TeamMemberCard from '../ui/TeamMemberCard';
-import { TEAM_MEMBERS, DEPARTMENTS } from '../../data/content';
+import { TEAM_MEMBERS, DEPARTMENTS, sortTeamMembers } from '../../data/content';
 
 export const Team: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -14,7 +14,7 @@ export const Team: React.FC = () => {
   const categories = ['All', 'Core Leads', 'Subsystem Leads', 'Executive Committee', 'Engineers'];
 
   const filteredMembers = useMemo(() => {
-    return TEAM_MEMBERS.filter((member) => {
+    const filtered = TEAM_MEMBERS.filter((member) => {
       const matchesCategory =
         selectedCategory === 'All' || member.category === selectedCategory;
       const matchesDepartment =
@@ -26,6 +26,8 @@ export const Team: React.FC = () => {
 
       return matchesCategory && matchesDepartment && matchesSearch;
     });
+
+    return sortTeamMembers(filtered, selectedCategory);
   }, [selectedCategory, selectedDepartment, searchQuery]);
 
   return (

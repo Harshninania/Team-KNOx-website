@@ -114,7 +114,7 @@ export const TheGarage: React.FC = () => {
                   <img
                     src={selectedVehicle.imagePlaceholder}
                     alt={selectedVehicle.name}
-                    className="relative z-10 w-full h-full object-contain filter drop-shadow-2xl"
+                    className="relative z-10 w-full h-full object-contain rounded-xl filter drop-shadow-2xl"
                     onError={(e) => {
                       const target = e.target as HTMLElement;
                       target.style.display = 'none';

@@ -186,7 +186,8 @@ export const VEHICLE_DETAILS: VehicleDetails = {
   ]
 };
 
-import rawTeamMembers from '../../data.js';
+import rawTeamMembersDefault, { teamMembers as namedTeamMembers } from '../../data.js';
+const rawTeamMembers = (rawTeamMembersDefault || namedTeamMembers || []) as RawTeamMember[];
 
 interface RawTeamMember {
   id: number;
@@ -206,10 +207,15 @@ function mapRawToTeamMember(raw: RawTeamMember): TeamMember {
   let category: TeamMember['category'] = 'Engineers';
   if (posLower.includes('secretary') || posLower.includes('captain')) {
     category = 'Core Leads';
+  } else if (
+    posLower.includes('marketing') ||
+    posLower.includes('sponsorship') ||
+    posLower.includes('executive') ||
+    posLower.includes('manager')
+  ) {
+    category = 'Executive Committee';
   } else if (posLower.includes('head') || posLower.includes('lead')) {
     category = 'Subsystem Leads';
-  } else if (posLower.includes('executive') || posLower.includes('manager')) {
-    category = 'Executive Committee';
   } else {
     category = 'Engineers';
   }
@@ -225,7 +231,7 @@ function mapRawToTeamMember(raw: RawTeamMember): TeamMember {
     department = 'Braking';
   } else if (posLower.includes('steering')) {
     department = 'Steering';
-  } else if (posLower.includes('marketing')) {
+  } else if (posLower.includes('marketing') || posLower.includes('sponsorship')) {
     department = 'Marketing and Sponsorship';
   } else if (posLower.includes('powertrain')) {
     department = 'Powertrain';
@@ -246,7 +252,87 @@ function mapRawToTeamMember(raw: RawTeamMember): TeamMember {
   };
 }
 
-export const TEAM_MEMBERS: TeamMember[] = (rawTeamMembers as RawTeamMember[]).map(mapRawToTeamMember);
+/**
+ * Role-based ranking helper.
+ *
+ * For "Executive Committee" section:
+ * 1. Marketing Heads
+ * 2. Sponsorship Heads
+ * 3. Executive Committee Members
+ *
+ * For "All" section (and general leadership hierarchy):
+ * 1. Team Captain
+ * 2. Secretary (excluding Joint Secretary)
+ * 3. Joint Secretary
+ * 4. Marketing Heads
+ * 5. Sponsorship Heads
+ * 6. Heads of Other Verticals
+ * 7. Vertical Members (general members/engineers/executives)
+ */
+export function getRoleRank(role: string, category: string = 'All'): number {
+  const r = role.toLowerCase().trim();
+
+  if (category === 'Executive Committee') {
+    // 1. Marketing Heads
+    if (r.includes('marketing') && (r.includes('head') || r.includes('lead'))) {
+      return 1;
+    }
+    // 2. Sponsorship Heads
+    if (r.includes('sponsorship') && (r.includes('head') || r.includes('lead'))) {
+      return 2;
+    }
+    // 3. Executive Committee Members (e.g. Marketing Executive)
+    if (r.includes('executive') || r.includes('manager') || r.includes('member')) {
+      return 3;
+    }
+    return 4;
+  }
+
+  // "All" section ordering:
+  // 1. Team Captain
+  if (r.includes('captain')) {
+    return 1;
+  }
+  // 2. Secretary (exclude Joint Secretary)
+  if (r.includes('secretary') && !r.includes('joint')) {
+    return 2;
+  }
+  // 3. Joint Secretary
+  if (r.includes('joint') && r.includes('secretary')) {
+    return 3;
+  }
+  // 4. Marketing Heads
+  if (r.includes('marketing') && (r.includes('head') || r.includes('lead'))) {
+    return 4;
+  }
+  // 5. Sponsorship Heads
+  if (r.includes('sponsorship') && (r.includes('head') || r.includes('lead'))) {
+    return 5;
+  }
+  // 6. Heads of Other Verticals
+  if (r.includes('head') || r.includes('lead')) {
+    return 6;
+  }
+  // 7. Vertical Members
+  return 7;
+}
+
+/**
+ * Dynamically sort team members based on role hierarchy (strictly non-alphabetical).
+ */
+export function sortTeamMembers(members: TeamMember[], category: string = 'All'): TeamMember[] {
+  return [...members].sort((a, b) => {
+    const rankDiff = getRoleRank(a.role, category) - getRoleRank(b.role, category);
+    if (rankDiff !== 0) return rankDiff;
+    // Stable non-alphabetical tiebreaker based on original member ID
+    return Number(a.id) - Number(b.id);
+  });
+}
+
+export const TEAM_MEMBERS: TeamMember[] = sortTeamMembers(
+  (rawTeamMembers as RawTeamMember[]).map(mapRawToTeamMember),
+  'All'
+);
 
 
 export const SPONSORS: Sponsor[] = [
@@ -364,7 +450,7 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
     year: "2024",
     tagline: "Lightweight Aerodynamic Spaceframe Platform",
     type: "Combustion ATV (mBAJA)",
-    imagePlaceholder: "/images/garage/phoenix.png",
+    imagePlaceholder: "/images/garage/Phoenix.png",
     topSpeed: "47.52 kmph",
     specs: [
       { label: "Ground Clearance", value: "12.4 in" },
@@ -386,7 +472,7 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
     year: "2022 - 2023",
     tagline: "High-Clearance Aerodynamic Off-Road Beast",
     type: "Combustion ATV (mBAJA)",
-    imagePlaceholder: "/images/garage/adreno_knight.png",
+    imagePlaceholder: "/images/garage/Knight.png",
     mass: "151 kg",
     topSpeed: "51 kmph",
     drivetrain: "2 WD",
@@ -412,7 +498,7 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
     year: "2021",
     tagline: "4WD All-Terrain Monster with Switchable Differential",
     type: "4WD ATV",
-    imagePlaceholder: "/images/garage/adreno_nitro2.png",
+    imagePlaceholder: "/images/garage/Nitro.png",
     mass: "164 kg",
     topSpeed: "49 kmph",
     drivetrain: "4 WD (Switchable)",

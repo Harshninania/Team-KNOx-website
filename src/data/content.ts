@@ -248,8 +248,71 @@ function mapRawToTeamMember(raw: RawTeamMember): TeamMember {
     branch: raw.department || undefined,
     academicYear: raw.year || undefined,
     linkedin: raw.linkedin || undefined,
-    image: undefined, // Per user directive: "dont use image link given in data.js"
+    image: resolveMemberPhoto(raw),
   };
+}
+
+// Auto-map team photos from public/images/team/ by ID or filename
+const autoTeamPhotos: Record<string, string> = {
+  '1': '/images/team/1.jpg',
+  '2': '/images/team/2.jpg',
+  '3': '/images/team/3.jpg',
+  '5': '/images/team/5.jpg',
+  '6': '/images/team/6.jpg',
+  '7': '/images/team/7.jpeg',
+  '8': '/images/team/8.jpg',
+  '9': '/images/team/9.jpg',
+  '10': '/images/team/10.jpeg',
+  '11': '/images/team/11.jpg',
+  '12': '/images/team/12.jpeg',
+  '13': '/images/team/13.jpg',
+  '14': '/images/team/14.jpeg',
+  '17': '/images/team/17.jpeg',
+  '18': '/images/team/18.jpg',
+  '19': '/images/team/19.jpg',
+  '22': '/images/team/22.png',
+  '23': '/images/team/23.png',
+  '24': '/images/team/24.jpg',
+  '25': '/images/team/25.jpg',
+  '27': '/images/team/27.jpeg',
+  '28': '/images/team/28.jpeg',
+  '29': '/images/team/29.jpg',
+  '30': '/images/team/30.jpg',
+  '31': '/images/team/31.jpeg',
+  '32': '/images/team/32.png',
+  '33': '/images/team/33.png',
+};
+
+// Also dynamically index any additional team photos placed into public/images/team
+const teamImageModules = import.meta.glob(
+  '/public/images/team/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+
+for (const path in teamImageModules) {
+  const fileName = path.split('/').pop() || '';
+  const baseName = fileName.replace(/\.[^/.]+$/, '').toLowerCase();
+  const webPath = path.startsWith('/public') ? path.slice(7) : path;
+  autoTeamPhotos[baseName] = webPath;
+}
+
+function resolveMemberPhoto(raw: RawTeamMember): string | undefined {
+  // 1. Direct local path or non-Google Drive URL specified in data.js
+  if (raw.image && !raw.image.includes('drive.google.com')) {
+    return raw.image;
+  }
+  // 2. Lookup by ID
+  const idStr = String(raw.id);
+  if (autoTeamPhotos[idStr]) {
+    return autoTeamPhotos[idStr];
+  }
+  // 3. Lookup by slugified name (e.g., "jewel_jisson")
+  const slugUnderscore = raw.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  const slugDash = raw.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  if (autoTeamPhotos[slugUnderscore]) return autoTeamPhotos[slugUnderscore];
+  if (autoTeamPhotos[slugDash]) return autoTeamPhotos[slugDash];
+
+  return undefined;
 }
 
 /**

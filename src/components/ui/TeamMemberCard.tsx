@@ -9,6 +9,8 @@ interface TeamMemberCardProps {
 }
 
 export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member, index }) => {
+  const [hasImgError, setHasImgError] = React.useState(false);
+
   // Generate initials for avatar fallback
   const initials = member.name
     .split(' ')
@@ -28,10 +30,11 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member, index })
     >
       {/* Left Column: Compact Vertical Photo Container */}
       <div className="relative w-24 sm:w-28 md:w-32 aspect-[3/4] shrink-0 rounded-xl overflow-hidden bg-[#18181B] border border-neutral-800 group-hover:border-orange-500/50 transition-colors shadow-inner flex items-center justify-center">
-        {member.image ? (
+        {member.image && !hasImgError ? (
           <img
             src={member.image}
             alt={member.name}
+            onError={() => setHasImgError(true)}
             className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-500"
           />
         ) : (

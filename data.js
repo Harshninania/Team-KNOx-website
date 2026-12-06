@@ -179,16 +179,7 @@ export const teamMembers = [
         photoUrl: "https://drive.google.com/open?id=1bew2CGfCpvcEqKLer7rnqWKnUf-A9ZGx",
         linkedin: "https://www.linkedin.com/in/sandeep-dhaka-07a426377",
     },
-    {
-        id: 20,
-        name: "Jashandeep singh",
-        position: "Suspension member",
-        year: "2nd Year",
-        department: "Mechanical Engineering",
-        image: "https://drive.google.com/thumbnail?id=1DBAvm9f9a-UEvWHAmXGuMdVzKSSaE48z&sz=w800",
-        photoUrl: "https://drive.google.com/open?id=1DBAvm9f9a-UEvWHAmXGuMdVzKSSaE48z",
-        linkedin: "https://www.linkedin.com/in/jashandeep-singh-743522378?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-    },
+
     {
         id: 21,
         name: "Parikh Goyal",
@@ -239,16 +230,7 @@ export const teamMembers = [
         photoUrl: "https://drive.google.com/open?id=1__PdL6d8rMJT8-3QFNzrkTaSgFgwOChw",
         linkedin: "https://www.linkedin.com/in/harsh-bhandari-207085397/",
     },
-    {
-        id: 26,
-        name: "Shreyansh dubey",
-        position: "Suspension member",
-        year: "2nd Year",
-        department: "Mechanical Engineering",
-        image: "https://drive.google.com/thumbnail?id=14b8PlnKVlx4iMzyeq50UWkSVY5RhEN1c&sz=w800",
-        photoUrl: "https://drive.google.com/open?id=14b8PlnKVlx4iMzyeq50UWkSVY5RhEN1c",
-        linkedin: "https://www.linkedin.com/in/shreyansh-dubey-27498237a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-    },
+
     {
         id: 27,
         name: "Yatin Saini",

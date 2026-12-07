@@ -1,64 +1,68 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldAlert, ExternalLink } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
+import { SPONSORS, type Sponsor } from '../../data/content';
+
+const SponsorCard: React.FC<{ sponsor: Sponsor }> = ({ sponsor }) => (
+  <div className="shrink-0 w-56 sm:w-64 bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-orange-500/70 rounded-2xl p-4 shadow-xl transition-all duration-300 group select-none">
+    <div className="w-full h-28 sm:h-32 rounded-xl bg-white flex items-center justify-center p-4 overflow-hidden shadow-inner">
+      <img
+        src={sponsor.logoUrl}
+        alt={`${sponsor.name} logo`}
+        loading="lazy"
+        draggable={false}
+        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+      />
+    </div>
+    <p className="mt-3 text-center text-sm font-heading font-bold text-neutral-200 group-hover:text-orange-400 uppercase tracking-wider transition-colors">
+      {sponsor.name}
+    </p>
+  </div>
+);
 
 export const Sponsors: React.FC = () => {
-  const sponsorsData = [
-    { name: 'Briggs & Stratton', tier: 'Title Sponsor', category: 'Powertrain Partner' },
-    { name: 'ANSYS Software', tier: 'Gold Sponsor', category: 'CAE & Simulation' },
-    { name: 'SolidWorks Dassault', tier: 'Gold Sponsor', category: 'CAD & 3D Modeling' },
-    { name: 'Fox Factory Shocks', tier: 'Silver Sponsor', category: 'Suspension Systems' },
-    { name: 'Lotus Engineering', tier: 'Silver Sponsor', category: 'Kinematics Software' },
-    { name: 'BAJA SAE India', tier: 'Associate Sponsor', category: 'Official League' },
-  ];
+  // Duplicate the sponsor list twice per half so even wide screens stay filled seamlessly
+  const halfTrack = [...SPONSORS, ...SPONSORS];
 
   return (
     <section id="sponsors" className="py-24 bg-surface/50 border-b border-neutral-800/60 relative overflow-hidden">
       <Container>
         <SectionHeading title="Our Official Sponsors" />
+      </Container>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {sponsorsData.map((sponsor, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              whileHover={{ y: -6, scale: 1.02 }}
-              className="bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-orange-500/60 p-6 rounded-2xl shadow-xl transition-all group relative"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <span className="text-xs font-mono font-bold text-orange-500 uppercase tracking-widest px-2.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/30">
-                  {sponsor.tier}
-                </span>
-                <ExternalLink className="w-4 h-4 text-neutral-500 group-hover:text-orange-500 transition-colors" />
-              </div>
+      {/* Full-width Horizontal Sponsor Marquee */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6 }}
+        className="sponsor-marquee-wrapper sponsor-marquee-mask w-full overflow-hidden py-4"
+      >
+        <div className="sponsor-marquee-track">
+          {/* First half */}
+          <div className="flex items-stretch gap-6 pr-6">
+            {halfTrack.map((sponsor, idx) => (
+              <SponsorCard key={`a-${sponsor.name}-${idx}`} sponsor={sponsor} />
+            ))}
+          </div>
+          {/* Identical second half for seamless -50% loop */}
+          <div className="flex items-stretch gap-6 pr-6" aria-hidden="true">
+            {halfTrack.map((sponsor, idx) => (
+              <SponsorCard key={`b-${sponsor.name}-${idx}`} sponsor={sponsor} />
+            ))}
+          </div>
+        </div>
+      </motion.div>
 
-              <h4 className="text-xl font-heading font-black text-white group-hover:text-orange-500 transition-colors mb-1">
-                {sponsor.name}
-              </h4>
-              <p className="text-xs font-mono text-neutral-400">
-                {sponsor.category}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-
+      <Container>
         {/* Sponsor CTA Banner */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
           className="mt-12 bg-neutral-900/90 border border-neutral-800 p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left"
         >
           <div className="flex items-center gap-4">

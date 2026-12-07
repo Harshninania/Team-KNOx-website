@@ -49,9 +49,9 @@ export interface TeamMember {
 
 export interface Sponsor {
   name: string;
-  tier: 'Title' | 'Gold' | 'Silver' | 'Associate';
+  tier?: 'Title' | 'Gold' | 'Silver' | 'Associate';
   logoUrl: string; // Path to logo
-  websiteUrl: string;
+  websiteUrl?: string;
 }
 
 export interface GalleryItem {
@@ -400,29 +400,25 @@ export const TEAM_MEMBERS: TeamMember[] = sortTeamMembers(
 
 export const SPONSORS: Sponsor[] = [
   {
-    name: "[SPONSOR NAME — TODO]",
-    tier: "Title",
-    logoUrl: "", // Path or inline svg placeholder later
-    websiteUrl: "#"
+    name: "ANSYS",
+    logoUrl: "/images/sponsor/ansys.webp",
   },
   {
-    name: "[SPONSOR NAME — TODO]",
-    tier: "Gold",
-    logoUrl: "",
-    websiteUrl: "#"
+    name: "SOLIDWORKS",
+    logoUrl: "/images/sponsor/solidworks.webp",
   },
   {
-    name: "[SPONSOR NAME — TODO]",
-    tier: "Silver",
-    logoUrl: "",
-    websiteUrl: "#"
+    name: "Motul",
+    logoUrl: "/images/sponsor/Motul_Logo.png",
   },
   {
-    name: "[SPONSOR NAME — TODO]",
-    tier: "Associate",
-    logoUrl: "",
-    websiteUrl: "#"
-  }
+    name: "AbhiBus",
+    logoUrl: "/images/sponsor/abhibus.png",
+  },
+  {
+    name: "Om Logistics",
+    logoUrl: "/images/sponsor/om%20logistics.png",
+  },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -454,10 +450,8 @@ export const CONTACT_INFO = {
   phone: "TODO: +91 XXXXX XXXXX",
   address: "Team KNOx Workshop, Roorkee, Uttarakhand - 247667",
   socials: {
-    instagram: "https://instagram.com/TODO",
-    facebook: "https://facebook.com/TODO",
-    linkedin: "https://linkedin.com/company/TODO",
-    youtube: "https://youtube.com/TODO"
+    instagram: "https://www.instagram.com/teamknox.iitr/",
+    linkedin: "https://www.linkedin.com/company/team-knox-iitr/?originalSubdomain=in",
   }
 };
 

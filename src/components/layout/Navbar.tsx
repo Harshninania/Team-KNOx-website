@@ -26,7 +26,6 @@ export const Navbar: React.FC = () => {
     { name: 'The Garage', href: '#garage' },
     { name: 'Team', href: '#team' },
     { name: 'Sponsors', href: '#sponsors' },
-    { name: 'Gallery', href: '#gallery' },
     { name: 'Join Us', href: '#recruit' },
   ];
 

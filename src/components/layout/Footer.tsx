@@ -1,5 +1,6 @@
 import React from 'react';
 import Container from '../ui/Container';
+import SocialLinks from '../ui/SocialLinks';
 import { CONTACT_INFO } from '../../data/content';
 
 export const Footer: React.FC = () => {
@@ -10,15 +11,7 @@ export const Footer: React.FC = () => {
     { name: 'The Garage', href: '#garage' },
     { name: 'Team', href: '#team' },
     { name: 'Sponsors', href: '#sponsors' },
-    { name: 'Gallery', href: '#gallery' },
     { name: 'Join Us', href: '#recruit' },
-  ];
-
-  const socialLinks = [
-    { name: 'IG', label: 'Instagram', href: CONTACT_INFO.socials.instagram },
-    { name: 'LI', label: 'LinkedIn', href: CONTACT_INFO.socials.linkedin },
-    { name: 'YT', label: 'YouTube', href: CONTACT_INFO.socials.youtube },
-    { name: 'FB', label: 'Facebook', href: CONTACT_INFO.socials.facebook },
   ];
 
   return (
@@ -85,20 +78,7 @@ export const Footer: React.FC = () => {
           <h4 className="font-heading text-sm font-bold text-white uppercase tracking-widest mb-4">
             Follow Us
           </h4>
-          <div className="flex flex-wrap gap-2.5">
-            {socialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="bg-neutral-900/90 hover:bg-orange-600 border border-neutral-700/80 hover:border-orange-500 text-neutral-200 hover:text-white px-3.5 py-2 transition-all duration-200 font-heading text-xs font-bold tracking-wider uppercase rounded-lg shadow-sm hover:scale-105 active:scale-95"
-              >
-                {social.name}
-              </a>
-            ))}
-          </div>
+          <SocialLinks />
         </div>
       </Container>
     </footer>

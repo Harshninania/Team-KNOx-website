@@ -8,7 +8,6 @@ import Vehicle from './components/sections/Vehicle';
 import TheGarage from './components/sections/TheGarage';
 import Team from './components/sections/Team';
 import Sponsors from './components/sections/Sponsors';
-import Gallery from './components/sections/Gallery';
 import JoinUs from './components/sections/JoinUs';
 import LoadingScreen from './components/ui/LoadingScreen';
 import ScrollProgress from './components/ui/ScrollProgress';
@@ -66,7 +65,6 @@ function App() {
         <TheGarage />
         <Team />
         <Sponsors />
-        <Gallery />
         <JoinUs />
       </main>
 

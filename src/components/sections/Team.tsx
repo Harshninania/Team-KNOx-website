@@ -36,14 +36,14 @@ export const Team: React.FC = () => {
         <SectionHeading title="Meet Team KNOx" />
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12 bg-white/90 p-5 rounded-2xl border border-neutral-200 backdrop-blur-md shadow-xl">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-12 bg-white/90 p-4 sm:p-5 rounded-2xl border border-neutral-200 backdrop-blur-md shadow-xl">
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+          <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-3 rounded-xl text-base font-body font-bold whitespace-nowrap transition-all duration-200 ${
+                className={`px-4 py-2.5 rounded-xl text-sm sm:text-base font-body font-bold whitespace-nowrap transition-all duration-200 ${
                   selectedCategory === cat
                     ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30'
                     : 'text-neutral-800 hover:text-neutral-950 hover:bg-neutral-100'
@@ -55,16 +55,16 @@ export const Team: React.FC = () => {
           </div>
 
           {/* Search & Department Dropdown */}
-          <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full xl:w-auto shrink-0">
             {/* Search Input */}
-            <div className="relative flex-1 md:w-72">
+            <div className="relative flex-1 xl:w-60">
               <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search member or role..."
-                className="w-full bg-white border border-neutral-300 focus:border-orange-600 text-neutral-900 text-base font-medium pl-11 pr-4 py-3 rounded-xl outline-none transition-colors font-body shadow-sm"
+                className="w-full bg-white border border-neutral-300 focus:border-orange-600 text-neutral-900 text-sm sm:text-base font-medium pl-11 pr-4 py-2.5 rounded-xl outline-none transition-colors font-body shadow-sm"
               />
             </div>
 
@@ -73,7 +73,7 @@ export const Team: React.FC = () => {
               <select
                 value={selectedDepartment}
                 onChange={(e) => setSelectedDepartment(e.target.value)}
-                className="bg-white border border-neutral-300 focus:border-orange-600 text-neutral-900 text-base px-4 py-3 rounded-xl outline-none cursor-pointer font-body transition-colors appearance-none pr-10 shadow-sm font-bold"
+                className="w-full sm:w-auto bg-white border border-neutral-300 focus:border-orange-600 text-neutral-900 text-sm sm:text-base px-4 py-2.5 rounded-xl outline-none cursor-pointer font-body transition-colors appearance-none pr-10 shadow-sm font-bold"
               >
                 <option value="All">All Departments</option>
                 {DEPARTMENTS.map((d) => (

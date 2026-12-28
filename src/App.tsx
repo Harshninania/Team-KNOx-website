@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/layout/Navbar';
 import Hero from './components/sections/Hero';
@@ -12,6 +12,61 @@ const Team = lazy(() => import('./components/sections/Team'));
 const Sponsors = lazy(() => import('./components/sections/Sponsors'));
 const JoinUs = lazy(() => import('./components/sections/JoinUs'));
 const Footer = lazy(() => import('./components/layout/Footer'));
+
+interface DeferredSectionProps {
+  id?: string;
+  minHeight?: string;
+  children: ReactNode;
+}
+
+function DeferredSection({ id, minHeight = '400px', children }: DeferredSectionProps) {
+  const [shouldRender, setShouldRender] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (shouldRender) return;
+
+    const activate = () => setShouldRender(true);
+
+    // Mount immediately if user navigates directly to a hash link
+    if (window.location.hash) {
+      activate();
+      return;
+    }
+
+    const onHashChange = () => activate();
+    window.addEventListener('hashchange', onHashChange, { passive: true });
+
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      activate();
+      return () => window.removeEventListener('hashchange', onHashChange);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          activate();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('hashchange', onHashChange);
+    };
+  }, [shouldRender]);
+
+  if (shouldRender) {
+    return <Suspense fallback={null}>{children}</Suspense>;
+  }
+
+  return <div ref={containerRef} id={id} style={{ minHeight }} aria-hidden="true" />;
+}
 
 function App() {
   return (
@@ -31,18 +86,24 @@ function App() {
         <About />
         <Stats />
         <Vehicle />
-        <Suspense fallback={null}>
+        <DeferredSection id="garage" minHeight="600px">
           <TheGarage />
+        </DeferredSection>
+        <DeferredSection id="team" minHeight="700px">
           <Team />
+        </DeferredSection>
+        <DeferredSection id="sponsors" minHeight="400px">
           <Sponsors />
+        </DeferredSection>
+        <DeferredSection id="recruit" minHeight="500px">
           <JoinUs />
-        </Suspense>
+        </DeferredSection>
       </main>
 
       {/* Global Footer */}
-      <Suspense fallback={null}>
+      <DeferredSection minHeight="300px">
         <Footer />
-      </Suspense>
+      </DeferredSection>
 
       {/* Vercel Web Analytics */}
       <Analytics />

@@ -270,6 +270,7 @@ const autoTeamPhotos: Record<string, string> = {
   '17': '/images/team/17.jpeg',
   '18': '/images/team/18.jpg',
   '19': '/images/team/19.jpg',
+  '21': '/images/team/21.jpg',
   '22': '/images/team/22.png',
   '23': '/images/team/23.png',
   '24': '/images/team/24.jpg',
@@ -281,6 +282,11 @@ const autoTeamPhotos: Record<string, string> = {
   '31': '/images/team/31.jpeg',
   '32': '/images/team/32.png',
   '33': '/images/team/33.png',
+  '34': '/images/team/34.jpg',
+  '35': '/images/team/35.jpeg',
+  '36': '/images/team/36.jpeg',
+  '38': '/images/team/38.jpeg',
+  '39': '/images/team/39.jpeg',
 };
 
 function resolveMemberPhoto(raw: RawTeamMember): string | undefined {

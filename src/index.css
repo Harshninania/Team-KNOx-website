@@ -199,3 +199,14 @@
   }
 }
 
+/* Skip offscreen layout & paint work for below-the-fold sections */
+#stats,
+#vehicle,
+#garage,
+#team,
+#sponsors,
+#recruit {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+

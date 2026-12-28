@@ -1,17 +1,19 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Container from '../ui/Container';
 import SocialLinks from '../ui/SocialLinks';
 import { CONTACT_INFO } from '../../data/content';
 
 export const Footer: React.FC = () => {
   const quickLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Stats', href: '#stats' },
-    { name: 'Vehicle', href: '#vehicle' },
-    { name: 'The Garage', href: '#garage' },
-    { name: 'Team', href: '#team' },
-    { name: 'Sponsors', href: '#sponsors' },
-    { name: 'Join Us', href: '#recruit' },
+    { name: 'About', href: '/#about' },
+    { name: 'Stats', href: '/#stats' },
+    { name: 'Vehicle', href: '/#vehicle' },
+    { name: 'The Garage', href: '/#garage' },
+    { name: 'Team', href: '/#team' },
+    { name: 'Alumni', href: '/alumni' },
+    { name: 'Sponsors', href: '/#sponsors' },
+    { name: 'Join Us', href: '/#recruit' },
   ];
 
   return (
@@ -49,12 +51,12 @@ export const Footer: React.FC = () => {
           <ul className="grid grid-cols-2 gap-2.5 text-sm">
             {quickLinks.map((link) => (
               <li key={link.name}>
-                <a
-                  href={link.href}
+                <Link
+                  to={link.href}
                   className="text-neutral-300 hover:text-orange-500 transition-colors duration-200 font-medium inline-block"
                 >
                   {link.name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

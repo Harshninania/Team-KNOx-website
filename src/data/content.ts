@@ -54,6 +54,16 @@ export interface Sponsor {
   websiteUrl?: string;
 }
 
+export interface AlumniMember {
+  id: string;
+  name: string;
+  batch: string;
+  email?: string;
+  linkedin?: string;
+  image?: string;
+  roleInTeam?: string;
+}
+
 export interface GalleryItem {
   type: 'image' | 'video' | 'game';
   title: string;
@@ -391,6 +401,12 @@ export const TEAM_MEMBERS: TeamMember[] = sortTeamMembers(
   (rawTeamMembers as RawTeamMember[]).map(mapRawToTeamMember),
   'All'
 );
+
+export const ALUMNI_MEMBERS: AlumniMember[] = [];
+
+// Public Google Sheet gviz JSON feed (or set VITE_ALUMNI_FEED_URL in Vercel/.env)
+export const ALUMNI_FEED_URL =
+  "https://docs.google.com/spreadsheets/d/1wF0MOds0WM1XMi7ZEoWmMfFjvGa177qbdLtGczxDw-k/gviz/tq?tqx=out:json&gid=2010338444";
 
 
 export const SPONSORS: Sponsor[] = [

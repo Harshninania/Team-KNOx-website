@@ -114,6 +114,8 @@ export const TheGarage: React.FC = () => {
                   <img
                     src={selectedVehicle.imagePlaceholder}
                     alt={selectedVehicle.name}
+                    width={800}
+                    height={450}
                     loading="lazy"
                     decoding="async"
                     className="relative z-10 w-full h-full object-contain rounded-xl filter drop-shadow-2xl"

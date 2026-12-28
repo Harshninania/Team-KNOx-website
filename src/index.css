@@ -5,7 +5,7 @@
 @layer base {
   body {
     @apply bg-background text-text-primary font-body antialiased overflow-x-hidden;
-    background-image: url('/images/motorsport_bg.jpg');
+    background-image: url('/images/motorsport_bg.webp');
     background-attachment: fixed;
     background-position: center bottom;
     background-size: cover;

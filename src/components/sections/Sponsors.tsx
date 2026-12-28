@@ -11,9 +11,12 @@ const SponsorCard: React.FC<{ sponsor: Sponsor }> = ({ sponsor }) => (
       <img
         src={sponsor.logoUrl}
         alt={`${sponsor.name} logo`}
+        width={200}
+        height={100}
         loading="lazy"
+        decoding="async"
         draggable={false}
-        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+        className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
       />
     </div>
     <p className="mt-3 text-center text-sm font-heading font-bold text-neutral-200 group-hover:text-orange-400 uppercase tracking-wider transition-colors">

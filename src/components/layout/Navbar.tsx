@@ -43,6 +43,8 @@ export const Navbar: React.FC = () => {
           <img
             src="/images/team_knox_logo.png"
             alt="Team KNOx"
+            width={1024}
+            height={403}
             className="h-10 sm:h-12 w-auto object-contain filter drop-shadow-md group-hover:scale-105 transition-transform"
           />
         </a>

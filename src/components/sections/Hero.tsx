@@ -12,8 +12,10 @@ export const Hero: React.FC = () => {
       {/* Image 1 — Ken Burns zoom + crossfade */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src="/images/main landing/main_hero_image.jpg"
+          src="/images/main landing/main_hero_image.webp"
           alt=""
+          width={1920}
+          height={1440}
           fetchPriority="high"
           decoding="async"
           className="w-full h-full object-cover object-center animate-hero-bg-1"
@@ -24,8 +26,10 @@ export const Hero: React.FC = () => {
       {/* Image 2 — Counter-phased Ken Burns */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src="/images/main landing/car2.jpeg"
+          src="/images/main landing/car2.webp"
           alt=""
+          width={1280}
+          height={720}
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover object-center animate-hero-bg-2"
@@ -81,8 +85,7 @@ export const Hero: React.FC = () => {
 
           {/* ── Main Headline ── */}
           <h1
-            className="hero-text-reveal text-[36px] sm:text-[52px] md:text-[64px] lg:text-[76px] font-black font-display text-white leading-[0.98] tracking-[-0.02em] mb-7 drop-shadow-[0_4px_30px_rgba(0,0,0,0.6)]"
-            style={{ animationDelay: '0.4s' }}
+            className="text-[36px] sm:text-[52px] md:text-[64px] lg:text-[76px] font-black font-display text-white leading-[0.98] tracking-[-0.02em] mb-7 drop-shadow-[0_4px_30px_rgba(0,0,0,0.6)]"
           >
             Where the{' '}
             <span className="font-handwriting not-italic text-orange-500 text-[48px] sm:text-[66px] md:text-[80px] lg:text-[92px] inline-block -rotate-2 mx-1 tracking-normal normal-case leading-none drop-shadow-[0_2px_20px_rgba(255,85,0,0.4)]">

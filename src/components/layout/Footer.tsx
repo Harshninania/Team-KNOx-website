@@ -23,6 +23,10 @@ export const Footer: React.FC = () => {
             <img
               src="/images/team_knox_logo.png"
               alt="Team KNOx Logo"
+              width={1024}
+              height={403}
+              loading="lazy"
+              decoding="async"
               className="h-12 w-auto object-contain filter drop-shadow-md"
             />
           </div>

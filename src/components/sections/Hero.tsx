@@ -12,10 +12,10 @@ export const Hero: React.FC = () => {
       {/* Image 1 — Ken Burns zoom + crossfade */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src="/images/main landing/main_hero_image.webp"
+          src="/images/main landing/team1.webp"
           alt=""
           width={1920}
-          height={1440}
+          height={1079}
           fetchPriority="high"
           decoding="async"
           className="w-full h-full object-cover object-center animate-hero-bg-1"

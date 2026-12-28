@@ -31,7 +31,7 @@ export const TheGarage: React.FC = () => {
       </div>
 
       <Container className="relative z-10">
-        <SectionHeading title="THE GARAGE" />
+        <SectionHeading title="THE GARAGE" theme="light" />
 
         {/* Vehicle Generation Tabs */}
         <div className="flex items-center justify-center gap-3 mb-12 flex-wrap">
@@ -114,6 +114,8 @@ export const TheGarage: React.FC = () => {
                   <img
                     src={selectedVehicle.imagePlaceholder}
                     alt={selectedVehicle.name}
+                    loading="lazy"
+                    decoding="async"
                     className="relative z-10 w-full h-full object-contain rounded-xl filter drop-shadow-2xl"
                     onError={(e) => {
                       const target = e.target as HTMLElement;

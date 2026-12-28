@@ -1,39 +1,35 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Stats from './components/sections/Stats';
 import Vehicle from './components/sections/Vehicle';
-import TheGarage from './components/sections/TheGarage';
-import Team from './components/sections/Team';
-import Sponsors from './components/sections/Sponsors';
-import JoinUs from './components/sections/JoinUs';
 import LoadingScreen from './components/ui/LoadingScreen';
 import ScrollProgress from './components/ui/ScrollProgress';
+
+const TheGarage = lazy(() => import('./components/sections/TheGarage'));
+const Team = lazy(() => import('./components/sections/Team'));
+const Sponsors = lazy(() => import('./components/sections/Sponsors'));
+const JoinUs = lazy(() => import('./components/sections/JoinUs'));
+const Footer = lazy(() => import('./components/layout/Footer'));
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [showLoadingScreen, setShowLoadingScreen] = useState(true);
 
   useEffect(() => {
-    // Minimum load duration promise (2.0s)
-    const minTimer = new Promise((resolve) => setTimeout(resolve, 2000));
-
-    // Page asset loading event check
-    const pageLoad = new Promise<void>((resolve) => {
-      if (document.readyState === 'complete') {
+    // Wait for DOM readiness + brief intro duration (do not block LCP on offscreen images)
+    const minTimer = new Promise((resolve) => setTimeout(resolve, 1000));
+    const domReady = new Promise<void>((resolve) => {
+      if (document.readyState !== 'loading') {
         resolve();
       } else {
-        const handleLoad = () => resolve();
-        window.addEventListener('load', handleLoad);
-        return () => window.removeEventListener('load', handleLoad);
+        document.addEventListener('DOMContentLoaded', () => resolve(), { once: true });
       }
     });
 
-    // Run both checks; wait for the longer one to finish
-    Promise.all([minTimer, pageLoad]).then(() => {
+    Promise.all([minTimer, domReady]).then(() => {
       setIsLoaded(true);
     });
   }, []);
@@ -63,14 +59,18 @@ function App() {
         <About />
         <Stats />
         <Vehicle />
-        <TheGarage />
-        <Team />
-        <Sponsors />
-        <JoinUs />
+        <Suspense fallback={null}>
+          <TheGarage />
+          <Team />
+          <Sponsors />
+          <JoinUs />
+        </Suspense>
       </main>
 
       {/* Global Footer */}
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
 
       {/* Vercel Web Analytics */}
       <Analytics />

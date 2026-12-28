@@ -9,7 +9,7 @@ export const Vehicle: React.FC = () => {
   return (
     <section id="vehicle" className="py-24 bg-background border-b border-neutral-800/60 relative overflow-hidden">
       <Container>
-        <SectionHeading title="Flagship Vehicle Overview" />
+        <SectionHeading title="Flagship Vehicle Overview" theme="light" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Main Info Box */}

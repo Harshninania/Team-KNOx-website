@@ -33,7 +33,7 @@ export const Team: React.FC = () => {
   return (
     <section id="team" className="py-24 bg-transparent border-b border-neutral-200/40 relative overflow-hidden">
       <Container>
-        <SectionHeading title="Meet Team KNOx" />
+        <SectionHeading title="Meet Team KNOx" theme="light" />
 
         {/* Filter Controls Bar */}
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-12 bg-white/90 p-4 sm:p-5 rounded-2xl border border-neutral-200 backdrop-blur-md shadow-xl">

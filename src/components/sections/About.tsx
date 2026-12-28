@@ -8,7 +8,7 @@ export const About: React.FC = () => {
   return (
     <section id="about" className="py-24 bg-transparent border-b border-neutral-800/40 relative overflow-hidden">
       <Container>
-        <SectionHeading title="About Team KNOx" />
+        <SectionHeading title="About Team KNOx" theme="light" />
         
         <motion.div
           initial={{ opacity: 0, y: 30 }}

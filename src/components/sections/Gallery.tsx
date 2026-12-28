@@ -20,7 +20,7 @@ export const Gallery: React.FC = () => {
   return (
     <section id="gallery" className="py-24 bg-background border-b border-neutral-800/60 relative overflow-hidden">
       <Container>
-        <SectionHeading title="Gallery & Media" />
+        <SectionHeading title="Gallery & Media" theme="light" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {GALLERY_ITEMS.map((item, idx) => {

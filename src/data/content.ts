@@ -283,19 +283,6 @@ const autoTeamPhotos: Record<string, string> = {
   '33': '/images/team/33.png',
 };
 
-// Also dynamically index any additional team photos placed into public/images/team
-const teamImageModules = import.meta.glob(
-  '/public/images/team/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
-  { eager: true }
-);
-
-for (const path in teamImageModules) {
-  const fileName = path.split('/').pop() || '';
-  const baseName = fileName.replace(/\.[^/.]+$/, '').toLowerCase();
-  const webPath = path.startsWith('/public') ? path.slice(7) : path;
-  autoTeamPhotos[baseName] = webPath;
-}
-
 function resolveMemberPhoto(raw: RawTeamMember): string | undefined {
   // 1. Direct local path or non-Google Drive URL specified in data.js
   if (raw.image && !raw.image.includes('drive.google.com')) {

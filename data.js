@@ -350,6 +350,16 @@ export const teamMembers = [
         image: "",
         photoUrl: "",
         linkedin: "",
+    },
+    {
+        id: 39,
+        name: "Nishant",
+        position: "Powertrain Head",
+        year: "3rd Year",
+        department: "Mechanical Engineering",
+        image: "",
+        photoUrl: "",
+        linkedin: "",
     }
 ];
 

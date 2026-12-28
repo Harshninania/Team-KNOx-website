@@ -14,6 +14,8 @@ export const Hero: React.FC = () => {
         <img
           src="/images/main landing/main_hero_image.jpg"
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-center animate-hero-bg-1"
           draggable={false}
         />
@@ -24,6 +26,8 @@ export const Hero: React.FC = () => {
         <img
           src="/images/main landing/car2.jpeg"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center animate-hero-bg-2"
           draggable={false}
         />

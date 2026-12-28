@@ -34,6 +34,8 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member, index })
           <img
             src={member.image}
             alt={member.name}
+            loading="lazy"
+            decoding="async"
             onError={() => setHasImgError(true)}
             className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-500"
           />

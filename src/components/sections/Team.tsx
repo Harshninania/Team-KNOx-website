@@ -1,16 +1,19 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Shield } from 'lucide-react';
+import { Search, Filter, Shield, ChevronDown, ChevronUp } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
 import BrandText from '../ui/BrandText';
 import TeamMemberCard from '../ui/TeamMemberCard';
 import { TEAM_MEMBERS, DEPARTMENTS, sortTeamMembers } from '../../data/content';
 
+const INITIAL_VISIBLE_COUNT = 6;
+
 export const Team: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedDepartment, setSelectedDepartment] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [showAll, setShowAll] = useState<boolean>(false);
 
   const categories = ['All', 'Core Leads', 'Subsystem Leads', 'Executive Committee', 'Engineers'];
 
@@ -31,6 +34,13 @@ export const Team: React.FC = () => {
     return sortTeamMembers(filtered, selectedCategory);
   }, [selectedCategory, selectedDepartment, searchQuery]);
 
+  const isSearching = searchQuery.trim().length > 0;
+  const hasMore = !isSearching && filteredMembers.length > INITIAL_VISIBLE_COUNT;
+  const visibleMembers =
+    showAll || isSearching
+      ? filteredMembers
+      : filteredMembers.slice(0, INITIAL_VISIBLE_COUNT);
+
   return (
     <section id="team" className="py-24 bg-transparent border-b border-neutral-200/40 relative overflow-hidden">
       <Container>
@@ -43,7 +53,10 @@ export const Team: React.FC = () => {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setShowAll(false);
+                }}
                 className={`px-4 py-2.5 rounded-xl text-sm sm:text-base font-body font-bold whitespace-nowrap transition-all duration-200 ${
                   selectedCategory === cat
                     ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30'
@@ -73,7 +86,10 @@ export const Team: React.FC = () => {
             <div className="relative">
               <select
                 value={selectedDepartment}
-                onChange={(e) => setSelectedDepartment(e.target.value)}
+                onChange={(e) => {
+                  setSelectedDepartment(e.target.value);
+                  setShowAll(false);
+                }}
                 className="w-full sm:w-auto bg-white border border-neutral-300 focus:border-orange-600 text-neutral-900 text-sm sm:text-base px-4 py-2.5 rounded-xl outline-none cursor-pointer font-body transition-colors appearance-none pr-10 shadow-sm font-bold"
               >
                 <option value="All">All Departments</option>
@@ -90,9 +106,9 @@ export const Team: React.FC = () => {
 
         {/* Member Cards Grid */}
         <AnimatePresence mode="popLayout">
-          {filteredMembers.length > 0 ? (
+          {visibleMembers.length > 0 ? (
             <motion.div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {filteredMembers.map((member, index) => (
+              {visibleMembers.map((member, index) => (
                 <TeamMemberCard key={member.id} member={member} index={index} />
               ))}
             </motion.div>
@@ -118,6 +134,29 @@ export const Team: React.FC = () => {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Show All / Show Less Toggle */}
+        {hasMore && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-neutral-900 hover:bg-orange-600 text-white border border-neutral-800 hover:border-orange-500 font-heading font-bold text-sm uppercase tracking-widest rounded-full transition-all duration-200 shadow-lg"
+            >
+              {showAll ? (
+                <>
+                  <span>Show Less</span>
+                  <ChevronUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  <span>Show All {filteredMembers.length} Members</span>
+                  <ChevronDown className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
         {/* Leadership Banner */}
         <div className="mt-16 bg-[#111111] text-white border border-neutral-800 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">

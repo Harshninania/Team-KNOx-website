@@ -257,6 +257,7 @@ const autoTeamPhotos: Record<string, string> = {
   '1': '/images/team/1.jpg',
   '2': '/images/team/2.jpg',
   '3': '/images/team/3.jpg',
+  '4': '/images/team/4.jpeg',
   '5': '/images/team/5.jpg',
   '6': '/images/team/6.jpg',
   '7': '/images/team/7.jpeg',
@@ -285,6 +286,7 @@ const autoTeamPhotos: Record<string, string> = {
   '34': '/images/team/34.jpg',
   '35': '/images/team/35.jpeg',
   '36': '/images/team/36.jpeg',
+  '37': '/images/team/37.jpeg',
   '38': '/images/team/38.jpeg',
   '39': '/images/team/39.jpeg',
 };

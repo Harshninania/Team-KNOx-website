@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Cpu, ShieldCheck, Zap } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
+import BrandText from '../ui/BrandText';
 import { VEHICLE_DETAILS } from '../../data/content';
 
 export const Vehicle: React.FC = () => {
@@ -25,7 +26,7 @@ export const Vehicle: React.FC = () => {
                 FLAGSHIP ATV ARCHITECTURE
               </span>
               <h3 className="text-4xl sm:text-5xl font-black font-heading text-white uppercase tracking-tight mb-4">
-                {VEHICLE_DETAILS.name}
+                <BrandText text={VEHICLE_DETAILS.name} />
               </h3>
               <p className="text-neutral-200 font-serif italic text-base sm:text-lg border-l-4 border-orange-500 pl-4 mb-8">
                 "{VEHICLE_DETAILS.tagline}"

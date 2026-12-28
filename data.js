@@ -139,16 +139,7 @@ export const teamMembers = [
         photoUrl: "https://drive.google.com/open?id=1D9VRUDrrxjMaZRf6zCJTIIgDdXcuYcPg",
         linkedin: "https://www.linkedin.com/in/bhavik-3933b936/",
     },
-    {
-        id: 15,
-        name: "Pathan Owais Raza",
-        position: "Braking Member",
-        year: "3rd Year",
-        department: "Mechanical Engineering",
-        image: "",
-        photoUrl: "",
-        linkedin: "",
-    },
+
     {
         id: 17,
         name: "Arjun Malhotra",
@@ -169,16 +160,7 @@ export const teamMembers = [
         photoUrl: "https://drive.google.com/open?id=1jEFk2ZyqzTxzyt38cnYwQ0L7S0O8I4J8",
         linkedin: "https://www.linkedin.com/in/anwita-pathari-03ba09389?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     },
-    {
-        id: 19,
-        name: "Sandeep Kumar dhaka",
-        position: "Powertrain member",
-        year: "2nd Year",
-        department: "Production and Industrial Engineering",
-        image: "https://drive.google.com/thumbnail?id=1bew2CGfCpvcEqKLer7rnqWKnUf-A9ZGx&sz=w800",
-        photoUrl: "https://drive.google.com/open?id=1bew2CGfCpvcEqKLer7rnqWKnUf-A9ZGx",
-        linkedin: "https://www.linkedin.com/in/sandeep-dhaka-07a426377",
-    },
+
 
     {
         id: 21,

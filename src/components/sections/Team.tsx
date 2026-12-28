@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Filter, Shield } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
+import BrandText from '../ui/BrandText';
 import TeamMemberCard from '../ui/TeamMemberCard';
 import { TEAM_MEMBERS, DEPARTMENTS, sortTeamMembers } from '../../data/content';
 
@@ -134,10 +135,10 @@ export const Team: React.FC = () => {
             </div>
           </div>
           <a
-            href="#join"
+            href="#recruit"
             className="shrink-0 px-8 py-4 bg-orange-600 hover:bg-orange-500 text-white font-body font-bold text-base uppercase tracking-widest rounded-xl transition-all shadow-md shadow-orange-600/30 hover:scale-105"
           >
-            Join Team KNOx
+            <BrandText text="Join Team KNOx" />
           </a>
         </div>
       </Container>

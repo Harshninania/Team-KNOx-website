@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ShieldAlert } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
+import BrandText from '../ui/BrandText';
 import { SPONSORS, type Sponsor } from '../../data/content';
 
 const SponsorCard: React.FC<{ sponsor: Sponsor }> = ({ sponsor }) => (
@@ -73,7 +74,9 @@ export const Sponsors: React.FC = () => {
               <ShieldAlert className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-white font-heading">Partner With Team KNOx</h4>
+              <h4 className="text-lg font-bold text-white font-heading">
+                <BrandText text="Partner With Team KNOx" />
+              </h4>
               <p className="text-xs text-neutral-400 font-body mt-0.5">
                 Support top student engineers and showcase your brand on national motorsport tracks.
               </p>

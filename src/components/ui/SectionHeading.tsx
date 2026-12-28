@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import BrandText from './BrandText';
 
 interface SectionHeadingProps {
   title: string;
@@ -32,7 +33,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       className={`flex flex-col ${flexClass} mb-12 ${alignmentClass} ${className}`}
     >
       <h2 className={`text-4xl md:text-6xl font-display font-black uppercase relative leading-tight tracking-tight ${titleColorClass}`}>
-        {title}
+        <BrandText text={title} />
       </h2>
       {/* Off-road stylized tread divider with scroll expansion */}
       <motion.div

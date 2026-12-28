@@ -295,7 +295,7 @@ export const teamMembers = [
     },
     {
         id: 35,
-        name: "Subhra Jyoti Dash",
+        name: "Subhra Jyoti Das",
         position: "Sponsorship Head",
         year: "3rd Year",
         department: "Production and Industrial Engineering",

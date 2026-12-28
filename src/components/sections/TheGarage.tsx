@@ -67,7 +67,7 @@ export const TheGarage: React.FC = () => {
             {/* Left Column (7 cols): Main Vehicle Specs Card */}
             <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-xl shadow-slate-200/40">
               {/* Corner Metadata Marks */}
-              <div className="flex justify-between items-center text-sm font-heading font-bold mb-4 text-slate-400">
+              <div className="flex flex-wrap justify-between items-center gap-2 text-xs sm:text-sm font-heading font-bold mb-4 text-slate-400">
                 <span className="tracking-wider">+ SPEC_CAD_V2</span>
                 <span className="flex items-center gap-1.5 text-emerald-600 font-bold tracking-wider">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -77,7 +77,7 @@ export const TheGarage: React.FC = () => {
 
               <div>
                 {/* Header Info */}
-                <div className="flex items-start justify-between gap-4 mb-2">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-4 mb-2">
                   <div>
                     <span className="text-sm sm:text-base font-heading font-extrabold tracking-wider text-orange-600 uppercase block mb-1">
                       {selectedVehicle.year} GENERATION
@@ -87,7 +87,7 @@ export const TheGarage: React.FC = () => {
                     </h3>
                   </div>
 
-                  <span className="text-sm font-heading font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-orange-600 whitespace-nowrap">
+                  <span className="self-start shrink-0 text-xs sm:text-sm font-heading font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-orange-600">
                     {selectedVehicle.type}
                   </span>
                 </div>

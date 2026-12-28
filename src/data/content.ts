@@ -179,19 +179,19 @@ export const DEPARTMENTS: DepartmentItem[] = [
 
 export const VEHICLE_DETAILS: VehicleDetails = {
   name: "KNOx ATV 2026",
-  tagline: "Custom 10HP CVT Off-Road Monster Built for BAJA SAE India",
+  tagline: "Custom Electric All-Terrain Vehicle Built for BAJA SAE India",
   specs: [
-    { label: "Engine", value: "Briggs & Stratton 305cc M19 Vanguard (10 HP)" },
-    { label: "Transmission", value: "Custom CVT & Double-Stage Reduction Gearbox" },
-    { label: "Weight", value: "145 kg (Dry)" },
-    { label: "Top Speed", value: "58 km/h" },
+    { label: "Powertrain", value: "Electric Motor Drive (72 Nm Peak Torque, 80 Ah Battery)" },
+    { label: "Transmission", value: "Custom Gear-to-Gear Reduction Gearbox" },
+    { label: "Weight", value: "228 kg" },
+    { label: "Top Speed", value: "55 km/h" },
     { label: "Chassis", value: "AISI 4130 Seamless Steel Tube Spaceframe" },
     { label: "Suspension", value: "Double Wishbone Front (9.5\" Travel) / Custom Rear" }
   ],
   features: [
     "Optimized roll cage geometry for lightweight high torsion stiffness",
-    "Pneumatically tuned infinite-stage continuously variable transmission",
-    "Custom floating brake discs with front-rear split pedal bias control",
+    "Custom gear-to-gear reduction drivetrain engineered for instant electric torque",
+    "Custom floating brake discs with brake biasing control",
     "Digital telemetry system tracking RPM, speed, and suspension travel in real-time"
   ]
 };
@@ -493,7 +493,7 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
     tagline: "Our Newest Edition of E-ATV with the Best Features",
     type: "Electric ATV (E-ATV)",
     imagePlaceholder: "/images/garage/thunderdash.webp",
-    mass: "~140 kg",
+    mass: "228 kg",
     topSpeed: "55 kmph",
     drivetrain: "Rear Wheel Drive (Electric)",
     specs: [
@@ -501,7 +501,7 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
       { label: "Peak Torque", value: "72 Nm" },
       { label: "Top Speed", value: "55 kmph" },
       { label: "Stopping Distance", value: "7 m" },
-      { label: "Battery Capacity", value: "120 Ah" },
+      { label: "Battery Capacity", value: "80 Ah" },
       { label: "Gradeability", value: "72.6%" }
     ],
     innovations: [
@@ -537,7 +537,7 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
   {
     id: "adreno-knight",
     name: "Adreno Knight",
-    year: "2022 - 2023",
+    year: "2023",
     tagline: "High-Clearance Aerodynamic Off-Road Beast",
     type: "Combustion ATV (mBAJA)",
     imagePlaceholder: "/images/garage/Knight.webp",

@@ -589,6 +589,53 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
 ];
 
 
+export interface CompetitionResultItem {
+  event: string;
+  rank: string;
+  highlight?: boolean;
+}
+
+export interface GarageSeasonResult {
+  season: string;
+  vehicle: string;
+  results: CompetitionResultItem[];
+}
+
+export const GARAGE_RESULTS: GarageSeasonResult[] = [
+  {
+    season: "BAJA SAE 2023",
+    vehicle: "ADRENO",
+    results: [
+      { event: "Go Green", rank: "2nd", highlight: true },
+      { event: "Cost Evaluation", rank: "3rd", highlight: true },
+      { event: "Preliminary Round", rank: "15th" },
+    ],
+  },
+  {
+    season: "BAJA SAE 2022",
+    vehicle: "Achievements",
+    results: [
+      { event: "Acceleration", rank: "6th" },
+      { event: "Validation", rank: "6th" },
+      { event: "Manufacturing", rank: "6th" },
+      { event: "Cost", rank: "7th" },
+      { event: "Go Green", rank: "15th" },
+      { event: "CAE", rank: "18th" },
+      { event: "OVERALL", rank: "18th", highlight: true },
+    ],
+  },
+  {
+    season: "BAJA SAE 2021",
+    vehicle: "TITAN",
+    results: [
+      { event: "Sales", rank: "7th" },
+      { event: "CAE", rank: "10th" },
+      { event: "Manufacturing", rank: "10th" },
+      { event: "OVERALL STATIC", rank: "18th", highlight: true },
+    ],
+  },
+];
+
 export interface JourneyMilestone {
   year: string;
   title: string;

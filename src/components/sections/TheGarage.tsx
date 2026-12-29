@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Image as ImageIcon } from 'lucide-react';
+import { Sparkles, Image as ImageIcon, Trophy } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
-import { GARAGE_VEHICLES } from '../../data/content';
+import { GARAGE_VEHICLES, GARAGE_RESULTS } from '../../data/content';
 
 export const TheGarage: React.FC = () => {
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>(
@@ -255,6 +255,69 @@ export const TheGarage: React.FC = () => {
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {/* BAJA SAE Competition Results */}
+        <div className="mt-14">
+          <div className="flex items-center justify-center gap-2.5 mb-8">
+            <Trophy className="w-5 h-5 text-orange-600" />
+            <h3 className="text-xl sm:text-2xl font-heading font-black text-slate-900 uppercase tracking-wider">
+              BAJA SAE Track &amp; Static Results
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {GARAGE_RESULTS.map((seasonBlock) => (
+              <div
+                key={seasonBlock.season}
+                className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/40 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+                    <div>
+                      <span className="text-xs font-heading font-extrabold uppercase tracking-wider text-orange-600 block">
+                        {seasonBlock.season}
+                      </span>
+                      <h4 className="text-2xl font-heading font-black text-slate-900 uppercase tracking-tight mt-0.5">
+                        {seasonBlock.vehicle}
+                      </h4>
+                    </div>
+                    <span className="w-9 h-9 rounded-xl bg-orange-50 border border-orange-200/80 flex items-center justify-center text-orange-600 shrink-0">
+                      <Trophy className="w-4 h-4" />
+                    </span>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {seasonBlock.results.map((item) => (
+                      <div
+                        key={`${seasonBlock.season}-${item.event}`}
+                        className={`flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border ${
+                          item.highlight
+                            ? 'bg-orange-50/80 border-orange-200/80'
+                            : 'bg-slate-50/90 border-slate-100'
+                        }`}
+                      >
+                        <span
+                          className={`text-sm font-heading font-bold uppercase tracking-wide ${
+                            item.highlight ? 'text-slate-900' : 'text-slate-700'
+                          }`}
+                        >
+                          {item.event}
+                        </span>
+                        <span
+                          className={`text-base font-heading font-black ${
+                            item.highlight ? 'text-orange-600' : 'text-slate-900'
+                          }`}
+                        >
+                          {item.rank}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </Container>
     </section>
   );

@@ -167,6 +167,11 @@ export const AlumniPage: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const prevTitle = document.title;
+    document.title = 'Alumni | Team KNOx — IIT Roorkee BAJA SAE Team';
+    return () => {
+      document.title = prevTitle;
+    };
   }, []);
 
   useEffect(() => {

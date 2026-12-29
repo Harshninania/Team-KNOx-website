@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://team-kn-ox-website.vercel.app/sitemap.xml

@@ -113,6 +113,17 @@ function HomePage() {
 }
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === 'function') {
+      gtag('event', 'page_view', {
+        page_path: location.pathname + location.search,
+      });
+    }
+  }, [location.pathname, location.search]);
+
   return (
     <div className="relative min-h-screen bg-background text-text-primary selection:bg-accent selection:text-background">
       {/* Scroll Position Telemetry Bar */}

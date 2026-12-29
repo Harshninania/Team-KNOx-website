@@ -175,11 +175,13 @@ export const TheGarage: React.FC = () => {
                   </span>
                   <div className="flex items-baseline justify-center">
                     <span className="text-2xl sm:text-3xl font-black font-heading text-slate-900">
-                      {parseValUnit(selectedVehicle.mass || 'N/A').num}
+                      {parseValUnit(selectedVehicle.mass || 'NA').num}
                     </span>
-                    <span className="text-sm font-body text-slate-500 ml-1 font-semibold">
-                      {parseValUnit(selectedVehicle.mass || 'N/A').unit || 'kg'}
-                    </span>
+                    {parseValUnit(selectedVehicle.mass || 'NA').unit && (
+                      <span className="text-sm font-body text-slate-500 ml-1 font-semibold">
+                        {parseValUnit(selectedVehicle.mass || 'NA').unit}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

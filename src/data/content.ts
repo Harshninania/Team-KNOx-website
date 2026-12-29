@@ -541,11 +541,11 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
     tagline: "High-Clearance Aerodynamic Off-Road Beast",
     type: "Combustion ATV (mBAJA)",
     imagePlaceholder: "/images/garage/Knight.webp",
-    mass: "151 kg",
+    mass: "NA",
     topSpeed: "51 kmph",
     drivetrain: "2 WD",
     specs: [
-      { label: "Mass", value: "151 kg" },
+      { label: "Mass", value: "NA" },
       { label: "Acceleration", value: "1.93 m/s" },
       { label: "Top Speed", value: "51 kmph" },
       { label: "Stopping Distance", value: "8.98 m" },
@@ -556,34 +556,34 @@ export const GARAGE_VEHICLES: GarageVehicle[] = [
     ],
     innovations: [
       "Aerodynamic body design & high-clearance roll cage (14.96 in)",
-      "Lightweight 151kg dry mass optimization for agile handling",
+      "Lightweight dry mass optimization for agile handling",
       "High gradeability (83%) for steep hill climb endurance tracks"
     ]
   },
   {
-    id: "adreno-nitro-2",
-    name: "Adreno NITRO 2",
+    id: "titan",
+    name: "Titan",
     year: "2021",
-    tagline: "4WD All-Terrain Monster with Switchable Differential",
-    type: "4WD ATV",
+    tagline: "Rugged 2WD All-Terrain Performer Built for Endurance",
+    type: "Combustion ATV (mBAJA)",
     imagePlaceholder: "/images/garage/Nitro.webp",
-    mass: "164 kg",
+    mass: "NA",
     topSpeed: "49 kmph",
-    drivetrain: "4 WD (Switchable)",
+    drivetrain: "2 WD",
     specs: [
-      { label: "Mass", value: "164 kg" },
+      { label: "Mass", value: "NA" },
       { label: "Acceleration", value: "3.20 m/s" },
       { label: "Top Speed", value: "49 kmph" },
       { label: "Stopping Distance", value: "6.36 m" },
       { label: "Ground Clearance", value: "14 in" },
       { label: "Gradeability", value: "90%" },
-      { label: "4WD / 2WD", value: "4 WD" },
+      { label: "4WD / 2WD", value: "2 WD" },
       { label: "Cornering Radius", value: "2.173 m" }
     ],
     innovations: [
-      "Switchable Differential Drivetrain (4WD / 2WD toggle)",
+      "2WD Drivetrain tuned for endurance reliability and agile handling",
       "90% Gradeability conquering extreme rock crawl obstacle courses",
-      "Custom 4WD transfer case gearbox architecture"
+      "Custom reduction gearbox architecture"
     ]
   }
 ];

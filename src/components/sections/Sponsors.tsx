@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldAlert } from 'lucide-react';
+import { ShieldAlert, FileText } from 'lucide-react';
 import Container from '../ui/Container';
 import SectionHeading from '../ui/SectionHeading';
 import BrandText from '../ui/BrandText';
@@ -82,14 +82,27 @@ export const Sponsors: React.FC = () => {
               </p>
             </div>
           </div>
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-            href="#recruit"
-            className="shrink-0 px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-full transition-all shadow-lg shadow-orange-600/30"
-          >
-            Become a Sponsor
-          </motion.a>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              href="/Team%20KNOx%20Sponsorship.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-full transition-all"
+            >
+              <FileText className="w-4 h-4 text-orange-500" />
+              <span>View Brochure</span>
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              href="#recruit"
+              className="px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-full transition-all shadow-lg shadow-orange-600/30"
+            >
+              Become a Sponsor
+            </motion.a>
+          </div>
         </motion.div>
       </Container>
     </section>

@@ -21,11 +21,11 @@ const SponsorCard: React.FC<{ sponsor: Sponsor }> = ({ sponsor }) => (
       />
     </div>
     <div className="mt-4 text-center">
-      <p className="text-base sm:text-lg font-heading font-black text-white group-hover:text-orange-400 uppercase tracking-wider transition-colors">
+      <p className="text-lg sm:text-xl font-heading font-black text-white group-hover:text-orange-400 uppercase tracking-wider transition-colors">
         {sponsor.name}
       </p>
       {sponsor.partnerRole && (
-        <p className="mt-1 text-xs font-mono font-bold text-orange-400/90 uppercase tracking-wider">
+        <p className="mt-1.5 text-sm sm:text-base font-heading font-extrabold text-orange-400 uppercase tracking-wide">
           {sponsor.partnerRole}
         </p>
       )}

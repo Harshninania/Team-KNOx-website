@@ -49,6 +49,7 @@ export interface TeamMember {
 
 export interface Sponsor {
   name: string;
+  partnerRole?: string;
   tier?: 'Title' | 'Gold' | 'Silver' | 'Associate';
   logoUrl: string; // Path to logo
   websiteUrl?: string;
@@ -411,24 +412,29 @@ export const ALUMNI_FEED_URL =
 
 export const SPONSORS: Sponsor[] = [
   {
-    name: "ANSYS",
-    logoUrl: "/images/sponsor/ansys.webp",
-  },
-  {
-    name: "SOLIDWORKS",
-    logoUrl: "/images/sponsor/solidworks.webp",
-  },
-  {
-    name: "Motul",
+    name: "MOTUL",
+    partnerRole: "Exclusive Lubricant Partner",
     logoUrl: "/images/sponsor/Motul_Logo.png",
   },
   {
+    name: "OM Logistics",
+    partnerRole: "Official Logistics Partner",
+    logoUrl: "/images/sponsor/om%20logistics.png",
+  },
+  {
     name: "AbhiBus",
+    partnerRole: "Travel Partner",
     logoUrl: "/images/sponsor/abhibus.png",
   },
   {
-    name: "Om Logistics",
-    logoUrl: "/images/sponsor/om%20logistics.png",
+    name: "SOLIDWORKS",
+    partnerRole: "Technology Partner",
+    logoUrl: "/images/sponsor/solidworks.webp",
+  },
+  {
+    name: "ANSYS",
+    partnerRole: "Technology Partner",
+    logoUrl: "/images/sponsor/ansys.webp",
   },
 ];
 

@@ -7,22 +7,29 @@ import BrandText from '../ui/BrandText';
 import { SPONSORS, type Sponsor } from '../../data/content';
 
 const SponsorCard: React.FC<{ sponsor: Sponsor }> = ({ sponsor }) => (
-  <div className="shrink-0 w-56 sm:w-64 bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-orange-500/70 rounded-2xl p-4 shadow-xl transition-all duration-300 group select-none">
-    <div className="w-full h-28 sm:h-32 rounded-xl bg-white flex items-center justify-center p-4 overflow-hidden shadow-inner">
+  <div className="shrink-0 w-64 sm:w-80 bg-[#111111]/90 backdrop-blur-md border border-neutral-800 hover:border-orange-500/70 rounded-2xl p-5 shadow-xl transition-all duration-300 group select-none flex flex-col justify-between">
+    <div className="w-full h-36 sm:h-44 rounded-xl bg-white flex items-center justify-center p-5 overflow-hidden shadow-inner">
       <img
         src={sponsor.logoUrl}
         alt={`${sponsor.name} logo`}
-        width={200}
-        height={100}
+        width={280}
+        height={140}
         loading="lazy"
         decoding="async"
         draggable={false}
         className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
       />
     </div>
-    <p className="mt-3 text-center text-sm font-heading font-bold text-neutral-200 group-hover:text-orange-400 uppercase tracking-wider transition-colors">
-      {sponsor.name}
-    </p>
+    <div className="mt-4 text-center">
+      <p className="text-base sm:text-lg font-heading font-black text-white group-hover:text-orange-400 uppercase tracking-wider transition-colors">
+        {sponsor.name}
+      </p>
+      {sponsor.partnerRole && (
+        <p className="mt-1 text-xs font-mono font-bold text-orange-400/90 uppercase tracking-wider">
+          {sponsor.partnerRole}
+        </p>
+      )}
+    </div>
   </div>
 );
 

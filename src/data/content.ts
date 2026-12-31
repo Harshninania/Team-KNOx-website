@@ -59,6 +59,8 @@ export interface AlumniMember {
   id: string;
   name: string;
   batch: string;
+  organization?: string;
+  designation?: string;
   email?: string;
   linkedin?: string;
   image?: string;

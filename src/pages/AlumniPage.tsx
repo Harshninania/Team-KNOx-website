@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Building2, Briefcase, Mail, Search } from 'lucide-react';
+import { ArrowLeft, Building2, Briefcase, Filter, Mail, Search } from 'lucide-react';
 import Container from '../components/ui/Container';
 import SectionHeading from '../components/ui/SectionHeading';
 import BrandText from '../components/ui/BrandText';
@@ -307,7 +307,26 @@ export const AlumniPage: React.FC = () => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Mobile: Compact Batch Dropdown */}
+          <div className="relative sm:hidden">
+            <select
+              value={selectedBatch}
+              onChange={(e) => setSelectedBatch(e.target.value)}
+              aria-label="Filter by batch"
+              className="w-full bg-neutral-900 border border-neutral-800 focus:border-orange-500 text-white text-sm font-mono font-bold uppercase tracking-wider px-4 py-2.5 pr-10 rounded-xl outline-none cursor-pointer appearance-none"
+            >
+              <option value="All">All Batches ({alumniList.length})</option>
+              {batches.map((batch) => (
+                <option key={batch} value={batch}>
+                  Batch {batch}
+                </option>
+              ))}
+            </select>
+            <Filter className="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+          </div>
+
+          {/* Desktop/Tablet: Batch Filter Pills */}
+          <div className="hidden sm:flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setSelectedBatch('All')}

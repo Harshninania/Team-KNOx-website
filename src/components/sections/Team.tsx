@@ -57,11 +57,10 @@ export const Team: React.FC = () => {
                   setSelectedCategory(cat);
                   setShowAll(false);
                 }}
-                className={`px-4 py-2.5 rounded-xl text-sm sm:text-base font-body font-bold whitespace-nowrap transition-all duration-200 ${
-                  selectedCategory === cat
+                className={`px-4 py-2.5 rounded-xl text-sm sm:text-base font-body font-bold whitespace-nowrap transition-all duration-200 ${selectedCategory === cat
                     ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30'
                     : 'text-neutral-800 hover:text-neutral-950 hover:bg-neutral-100'
-                }`}
+                  }`}
               >
                 {cat}
               </button>
